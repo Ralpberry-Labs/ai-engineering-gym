@@ -1,0 +1,18 @@
+{
+  "id": "roc-auc",
+  "title": "ROC curve and AUC with ties",
+  "order": 60,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["evaluation", "metrics", "ranking", "roc-auc"],
+  "summary": "ROC curve points from raw scores, trapezoid AUC with correct tie handling, and the rank-based (Mann-Whitney) AUC to cross-check it.",
+  "entry": ["roc_curve", "auc_trapezoid", "roc_auc", "roc_auc_rank"],
+  "prereqs": ["classification-metrics"],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_tie_grouping": "Adds one curve point per sample instead of per distinct score, so tied scores become a staircase and AUC depends on row order.",
+    "rank_no_average": "Gives tied scores distinct ordinal ranks instead of their average rank, so the rank-based AUC is wrong whenever scores tie.",
+    "no_origin_point": "Leaves out the starting point (0, 0) with threshold +inf, so the first trapezoid is lost and AUC comes out too small.",
+    "ascending_sort": "Sweeps thresholds from the lowest score up, so the curve is built backwards and AUC comes out as 1 - AUC."
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "full_transpose": [
+  "test_batched"
+ ],
+ "no_eps": [
+  "test_zero_vectors"
+ ],
+ "normalize_axis_zero": [
+  "test_normalize_small",
+  "test_normalize_axis",
+  "test_cosine_small",
+  "test_cosine_random",
+  "test_scale_invariant",
+  "test_zero_vectors",
+  "test_batched"
+ ]
+}

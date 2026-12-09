@@ -1,0 +1,27 @@
+{
+  "id": "gradient-descent-momentum",
+  "title": "Gradient descent, momentum and Nesterov",
+  "order": 100,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "optimization",
+    "gradient-descent",
+    "momentum",
+    "training"
+  ],
+  "summary": "Plain gradient descent, heavy-ball momentum and Nesterov momentum that return the full trajectory, tested on a narrow bowl and Rosenbrock.",
+  "entry": [
+    "minimize"
+  ],
+  "prereqs": [
+    "numerical-gradient"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "ema_momentum": "Uses v = beta * v + (1 - beta) * g for momentum, an average that moves about 10x slower than the specified update.",
+    "nesterov_no_lookahead": "Evaluates the Nesterov gradient at x instead of the look-ahead point, so it is plain momentum.",
+    "mutates_x0": "Uses np.asarray and in-place updates (x -= ...), so the caller's float x0 is overwritten with the final point.",
+    "drops_x0": "Starts the trajectory list empty, so it has only `steps` rows and row 0 is the first update instead of x0."
+  }
+}

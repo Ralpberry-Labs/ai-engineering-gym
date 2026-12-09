@@ -1,0 +1,17 @@
+{
+ "grad_not_averaged": [
+  "test_small_example",
+  "test_gradients",
+  "test_huge_gaps",
+  "test_margin"
+ ],
+ "margin_sign_flipped": [
+  "test_margin"
+ ],
+ "naive_log_sigmoid": [
+  "test_huge_gaps"
+ ],
+ "ties_count_as_correct": [
+  "test_accuracy_ties"
+ ]
+}

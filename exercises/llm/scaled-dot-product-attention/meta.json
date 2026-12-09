@@ -1,0 +1,18 @@
+{
+  "id": "scaled-dot-product-attention",
+  "title": "Scaled dot-product attention with masks",
+  "order": 50,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["attention", "transformer", "masking", "softmax"],
+  "summary": "Batched attention with padding masks, causal masks aligned for KV caches, and fully masked rows that return zeros instead of nan.",
+  "entry": ["attention"],
+  "prereqs": ["stable-softmax"],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_scaling": "Forgets to divide the scores by sqrt(d), so the softmax is far too sharp for wide heads.",
+    "mask_after_softmax": "Zeros the blocked weights after the softmax, so the rows no longer sum to 1 and outputs shrink.",
+    "causal_top_left": "Builds the causal mask from the top-left corner, so when there are more keys than queries the new tokens cannot see the cached ones.",
+    "nan_on_empty_row": "Does not guard rows where every key is masked, so exp(-inf - -inf) turns them into nan."
+  }
+}

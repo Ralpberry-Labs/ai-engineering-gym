@@ -1,0 +1,20 @@
+{
+ "grad_overwrite": [
+  "test_reused_value_accumulates",
+  "test_diamond_graph",
+  "test_unary_grads",
+  "test_pow_and_division"
+ ],
+ "no_topo_sort": [
+  "test_diamond_graph"
+ ],
+ "pow_grad_wrong": [
+  "test_pow_and_division",
+  "test_tiny_neuron"
+ ],
+ "tanh_grad_wrong": [
+  "test_diamond_graph",
+  "test_unary_grads",
+  "test_tiny_neuron"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "retrieval-metrics",
+  "title": "Retrieval metrics",
+  "order": 60,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "evaluation",
+    "metrics",
+    "ndcg"
+  ],
+  "summary": "Measure a retriever with recall@k, precision@k, MRR and graded nDCG@k over a batch of labelled queries.",
+  "entry": [
+    "evaluate"
+  ],
+  "prereqs": [
+    "cosine-top-k"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "precision_over_retrieved": "Divides precision by the number of docs retrieved instead of k, so short result lists look more precise.",
+    "linear_gain": "Uses the grade itself as the gain instead of 2^grade - 1, so highly relevant docs count too little in nDCG.",
+    "ideal_from_retrieved": "Builds IDCG from the grades of the retrieved docs only, so missing a relevant doc is never penalized.",
+    "counts_empty_queries": "Averages over every query, including ones with no relevant docs, which drags all four metrics down."
+  }
+}

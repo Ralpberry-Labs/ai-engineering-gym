@@ -1,0 +1,18 @@
+{
+  "id": "adam-optimizer",
+  "title": "Adam and AdamW",
+  "order": 70,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["optimizer", "adam", "adamw", "weight-decay"],
+  "summary": "A pure Adam optimizer over dicts of parameters, with bias correction and decoupled (AdamW) weight decay.",
+  "entry": ["adam_init", "adam_step"],
+  "prereqs": ["sgd-momentum"],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_bias_correction": "Skips the 1 - beta^t bias correction, so early steps are far too small (about 3x on the first step with default betas).",
+    "coupled_weight_decay": "Adds weight_decay * p to the gradient (Adam + L2) instead of decaying the weights directly, which is not AdamW.",
+    "mutates_state": "Writes the new moments into the caller's state dicts, so the old state changes after a step.",
+    "t_after_use": "Increments t after computing the bias correction, so the first step divides by 1 - beta^0 = 0 and produces nan/inf."
+  }
+}

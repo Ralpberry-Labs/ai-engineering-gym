@@ -1,0 +1,18 @@
+{
+  "id": "layernorm",
+  "title": "Layer normalization",
+  "order": 100,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["normalization", "layernorm", "transformers", "backprop"],
+  "summary": "LayerNorm forward and backward over the last dimension of a (..., D) tensor, as used in every transformer block.",
+  "entry": ["layernorm_forward", "layernorm_backward"],
+  "prereqs": ["batchnorm"],
+  "time_limit_s": 10,
+  "mutants": {
+    "wrong_axis": "Normalizes over axis 0 (the batch, like batchnorm) instead of the last axis, so each token is not normalized on its own.",
+    "eps_outside_sqrt": "Divides by sqrt(var) + eps instead of sqrt(var + eps), which gives very different outputs for small-scale inputs.",
+    "dgamma_first_axis_only": "Sums dgamma and dbeta over axis 0 only, which works for 2-D input but leaves extra dimensions for (B, T, D) input.",
+    "backward_missing_mean_term": "Leaves out the mean(dx_hat) term in the backward, so dx is wrong whenever the upstream gradient has a nonzero mean."
+  }
+}

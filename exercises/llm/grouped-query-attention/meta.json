@@ -1,0 +1,17 @@
+{
+  "id": "grouped-query-attention",
+  "title": "Grouped-query attention (GQA)",
+  "order": 80,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": ["attention", "gqa", "inference", "kv-cache"],
+  "summary": "Let groups of query heads share key/value heads, the trick that cuts Llama's KV cache by 4-8x, with MHA and MQA as special cases.",
+  "entry": ["repeat_kv", "grouped_query_attention"],
+  "prereqs": ["multi-head-attention", "kv-cache-decoding"],
+  "time_limit_s": 10,
+  "mutants": {
+    "tile_instead_of_repeat": "Uses np.tile, which orders heads [a, b, a, b] instead of [a, a, b, b], so query heads read the wrong kv head.",
+    "first_kv_head_only": "Gives every query head kv head 0, which is MQA, and ignores the other kv heads.",
+    "causal_ignored": "Never applies the causal mask, so queries can read keys that come after them."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bpe-tokenizer",
+  "title": "Byte-level BPE tokenizer",
+  "order": 10,
+  "difficulty": "medium",
+  "minutes": 35,
+  "tags": ["tokenizer", "bpe", "utf-8"],
+  "summary": "Train byte-pair merges on a corpus, then encode and decode text losslessly, including accents, CJK and emoji.",
+  "entry": ["train_bpe", "encode", "decode"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "overlapping_merge": "After merging a pair it steps forward one position instead of two, so runs like 'aaa' reuse a byte and decoding duplicates characters.",
+    "tie_break_largest": "Breaks count ties by the largest pair instead of the smallest, so the learned merges differ from the reference order.",
+    "decode_bytes_as_chars": "Decodes each token's bytes on its own as Latin-1, so any multi-byte UTF-8 character (accents, CJK, emoji) comes back garbled.",
+    "no_early_stop": "Keeps merging pairs that occur only once, wasting vocabulary slots on merges that compress nothing."
+  }
+}

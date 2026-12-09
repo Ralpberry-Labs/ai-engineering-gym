@@ -1,0 +1,14 @@
+{
+ "ignores_tool_budget": [
+  "test_per_tool_budget"
+ ],
+ "no_argument_check": [
+  "test_bad_arguments"
+ ],
+ "no_close_on_timeout": [
+  "test_timeout_closes_generator"
+ ],
+ "off_by_one_budget": [
+  "test_step_budget"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "near-duplicate-detection",
+  "title": "Near-duplicate detection with MinHash",
+  "order": 90,
+  "difficulty": "medium",
+  "minutes": 35,
+  "tags": [
+    "deduplication",
+    "minhash",
+    "data-quality"
+  ],
+  "summary": "Find near-duplicate documents with word shingles, Jaccard similarity and seeded MinHash signatures.",
+  "entry": [
+    "shingles",
+    "jaccard",
+    "minhash_signature",
+    "dedupe"
+  ],
+  "prereqs": [
+    "chunk-text"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_lowercase": "Doesn't lowercase before shingling, so 'Red Green Blue' and 'red green blue' look like different documents.",
+    "union_as_sum": "Uses len(a) + len(b) as the union, counting shared shingles twice, so every Jaccard is too low.",
+    "minhash_max": "Takes the max hash per position instead of the min, so the signature doesn't match the specified MinHash.",
+    "compares_removed": "Compares each document with every earlier document, including dropped ones, so chains of near-copies wipe out distinct docs."
+  }
+}

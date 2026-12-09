@@ -1,0 +1,26 @@
+{
+ "acc_not_rescaled": [
+  "test_many_blocks",
+  "test_ragged_last_block",
+  "test_causal_blocks",
+  "test_left_padding_mask",
+  "test_huge_scores"
+ ],
+ "drops_ragged_block": [
+  "test_one_block",
+  "test_ragged_last_block",
+  "test_causal_blocks",
+  "test_huge_scores"
+ ],
+ "nan_on_masked_block": [
+  "test_left_padding_mask"
+ ],
+ "sum_not_rescaled": [
+  "test_many_blocks",
+  "test_ragged_last_block",
+  "test_logsumexp",
+  "test_causal_blocks",
+  "test_left_padding_mask",
+  "test_huge_scores"
+ ]
+}

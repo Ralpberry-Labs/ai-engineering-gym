@@ -1,0 +1,18 @@
+{
+  "id": "rope",
+  "title": "Rotary position embeddings (RoPE)",
+  "order": 30,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["transformer", "rope", "positional-encoding", "attention"],
+  "summary": "Rotate query and key vectors by their positions, Llama style, so attention scores depend only on how far apart two tokens are.",
+  "entry": ["apply_rope"],
+  "prereqs": ["sinusoidal-positions"],
+  "time_limit_s": 10,
+  "mutants": {
+    "interleaved_pairs": "Pairs dimensions (0,1), (2,3), ... (the GPT-J layout) instead of (i, i + d/2), so it no longer matches Llama-style weights even though it is still a valid rotation.",
+    "wrong_rotation_sign": "Rotates every pair the wrong way round, so outputs differ from the reference although lengths and relative scores still look fine.",
+    "ignores_positions": "Uses 0, 1, 2, ... instead of the positions it was given, which breaks KV-cache decoding and left-padded batches.",
+    "rotates_in_place": "Writes the rotated values back into the caller's array, so q or k gets rotated again the next time it is used."
+  }
+}

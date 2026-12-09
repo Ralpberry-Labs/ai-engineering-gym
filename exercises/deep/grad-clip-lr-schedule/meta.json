@@ -1,0 +1,18 @@
+{
+  "id": "grad-clip-lr-schedule",
+  "title": "Gradient clipping and warmup + cosine schedule",
+  "order": 120,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": ["training-stability", "gradient-clipping", "lr-schedule"],
+  "summary": "Clip a dict of gradients by their global norm, and compute the linear-warmup plus cosine-decay learning rate used to train LLMs.",
+  "entry": ["clip_grad_norm", "lr_schedule"],
+  "prereqs": ["adam-optimizer"],
+  "time_limit_s": 10,
+  "mutants": {
+    "per_tensor_clip": "Clips each tensor to max_norm on its own instead of using one global norm, which changes the gradient's direction.",
+    "scales_up_small_grads": "Always multiplies by max_norm / total_norm, so small gradients get scaled up to max_norm instead of being left alone.",
+    "warmup_starts_at_zero": "Uses step / warmup_steps during warmup, so step 0 has learning rate 0 and warmup never quite reaches max_lr.",
+    "decay_over_total_steps": "Measures cosine progress as step / total_steps instead of counting from the end of warmup, so decay starts late and never reaches min_lr."
+  }
+}

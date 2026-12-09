@@ -1,0 +1,19 @@
+{
+ "ids_restart_per_add": [
+  "test_ids_continue_across_adds",
+  "test_all_lists_equals_brute_force"
+ ],
+ "no_padding": [
+  "test_small_search",
+  "test_ties_and_padding"
+ ],
+ "probe_by_inner_product": [
+  "test_probe_by_l2_distance"
+ ],
+ "ranks_by_l2": [
+  "test_ids_continue_across_adds",
+  "test_small_search",
+  "test_all_lists_equals_brute_force",
+  "test_ties_and_padding"
+ ]
+}

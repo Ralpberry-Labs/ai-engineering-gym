@@ -1,0 +1,18 @@
+{
+ "l1_no_abs": [
+  "test_l1",
+  "test_norms_any_axis"
+ ],
+ "linf_no_abs": [
+  "test_linf",
+  "test_norms_any_axis"
+ ],
+ "no_clamp": [
+  "test_self_distance_never_nan"
+ ],
+ "plus_two_ab": [
+  "test_pairwise_small",
+  "test_pairwise_random",
+  "test_self_distance_never_nan"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "logistic-regression",
+  "title": "Logistic regression with L2",
+  "order": 30,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["classification", "logistic-regression", "cross-entropy", "regularization"],
+  "summary": "Stable sigmoid, binary cross-entropy from logits with L2 on the weights only, its gradient, a training loop and predictions.",
+  "entry": ["sigmoid", "loss_and_grad", "fit", "predict_proba", "predict"],
+  "prereqs": ["linear-regression-gd", "stable-softmax"],
+  "time_limit_s": 10,
+  "mutants": {
+    "bce_via_log_probs": "Computes the loss as -log(p) on probabilities, so a confident wrong prediction gives log(0) and the loss becomes inf.",
+    "l2_on_bias": "Applies the L2 penalty to the bias as well, so the bias is pulled toward 0 and the loss and db change with l2.",
+    "gradient_wrong_sign": "Uses y - p instead of p - y in the gradient, so gradient descent climbs the loss and accuracy collapses.",
+    "predict_thresholds_logit": "Compares the raw logit with the threshold instead of the probability, so points with logit between 0 and 0.5 get label 0."
+  }
+}

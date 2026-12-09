@@ -1,0 +1,18 @@
+{
+ "backward_forgets_scale": [
+  "test_backward"
+ ],
+ "keep_prob_swapped": [
+  "test_p_zero_keeps_all",
+  "test_drop_rate",
+  "test_mean_preserved_high_p"
+ ],
+ "no_rescale": [
+  "test_kept_units_are_scaled",
+  "test_mean_preserved_high_p",
+  "test_backward"
+ ],
+ "scale_in_eval": [
+  "test_eval_is_identity"
+ ]
+}

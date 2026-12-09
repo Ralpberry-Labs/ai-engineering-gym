@@ -1,0 +1,18 @@
+{
+ "not_renormalized": [
+  "test_samples_only_kept_tokens",
+  "test_full_pipeline"
+ ],
+ "top_k_off_by_one": [
+  "test_top_k_hand",
+  "test_samples_only_kept_tokens",
+  "test_full_pipeline"
+ ],
+ "top_p_before_temperature": [
+  "test_full_pipeline"
+ ],
+ "top_p_drops_crossing_token": [
+  "test_top_p_hand",
+  "test_full_pipeline"
+ ]
+}

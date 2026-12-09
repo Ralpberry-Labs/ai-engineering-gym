@@ -1,0 +1,24 @@
+{
+  "id": "chunk-text",
+  "title": "Chunk text with overlap",
+  "order": 10,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": [
+    "chunking",
+    "rag",
+    "preprocessing"
+  ],
+  "summary": "Split a document into fixed-size word windows that overlap, the first step of every RAG pipeline.",
+  "entry": [
+    "chunk_text"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "range_loop_tail": "Loops with range(0, len(words), step), so it emits a final chunk that only repeats words from the previous one.",
+    "split_on_space": "Splits with text.split(' '), so tabs, newlines and double spaces produce empty or glued words.",
+    "step_off_by_one": "Advances by size - overlap + 1, so neighbours share one word too few and words get skipped when overlap is 0.",
+    "empty_returns_blank": "Has no early return for empty text, so text without words gives [''] instead of []."
+  }
+}

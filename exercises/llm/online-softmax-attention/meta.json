@@ -1,0 +1,18 @@
+{
+  "id": "online-softmax-attention",
+  "title": "Online-softmax (FlashAttention-style) attention",
+  "order": 90,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": ["attention", "flash-attention", "online-softmax", "numerical-stability"],
+  "summary": "Compute attention one key block at a time with a running max and running sum, exactly matching naive attention for any block size.",
+  "entry": ["flash_attention"],
+  "prereqs": ["stable-softmax", "scaled-dot-product-attention"],
+  "time_limit_s": 10,
+  "mutants": {
+    "acc_not_rescaled": "Forgets to rescale the output accumulator when the running max grows, so earlier blocks are overweighted; lse is still right.",
+    "sum_not_rescaled": "Forgets to rescale the running sum when the max grows, so both the normalizer and lse come out wrong.",
+    "nan_on_masked_block": "Subtracts a running max that is still -inf when a whole block is masked, producing nan for left-padded sequences.",
+    "drops_ragged_block": "Skips the last partial block when block_size does not divide the sequence length, ignoring the final keys."
+  }
+}

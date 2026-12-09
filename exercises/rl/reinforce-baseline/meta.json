@@ -1,0 +1,28 @@
+{
+  "id": "reinforce-baseline",
+  "title": "REINFORCE with a baseline",
+  "order": 60,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "policy-gradient",
+    "reinforce",
+    "baseline",
+    "gradients"
+  ],
+  "summary": "The REINFORCE loss for a softmax policy with a mean baseline and normalized advantages, plus its exact gradient with respect to the logits.",
+  "entry": [
+    "reinforce_loss"
+  ],
+  "prereqs": [
+    "stable-softmax",
+    "discounted-returns"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_baseline": "Divides by the std but never subtracts the mean return, so constant returns still push the policy around.",
+    "grad_sign_flipped": "Returns the gradient of the reward instead of the loss, so gradient descent makes good actions less likely.",
+    "sum_not_mean": "Sums over the batch instead of averaging, so the loss and gradient scale with batch size.",
+    "naive_log_softmax": "Takes log(exp(z) / sum exp(z)) without the max shift, which overflows to nan for large logits."
+  }
+}

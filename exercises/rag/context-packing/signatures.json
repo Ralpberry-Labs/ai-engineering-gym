@@ -1,0 +1,23 @@
+{
+ "score_order": [
+  "test_small_example",
+  "test_document_order",
+  "test_random_corpus"
+ ],
+ "stops_at_first_overflow": [
+  "test_small_example",
+  "test_skips_and_continues",
+  "test_random_corpus"
+ ],
+ "strict_fit": [
+  "test_small_example",
+  "test_document_order",
+  "test_exact_fit",
+  "test_ties_prefer_earlier",
+  "test_random_corpus"
+ ],
+ "ties_later_first": [
+  "test_ties_prefer_earlier",
+  "test_random_corpus"
+ ]
+}

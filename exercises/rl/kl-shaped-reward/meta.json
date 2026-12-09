@@ -1,0 +1,28 @@
+{
+  "id": "kl-shaped-reward",
+  "title": "KL-shaped token rewards for RLHF",
+  "order": 110,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "rlhf",
+    "kl-penalty",
+    "reward-shaping",
+    "masking"
+  ],
+  "summary": "Turn one reward-model score per completion into per-token PPO rewards: a KL penalty on every real token plus the score on the last one.",
+  "entry": [
+    "kl_shaped_rewards"
+  ],
+  "prereqs": [
+    "reward-model-bradley-terry",
+    "gae"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "score_on_last_column": "Adds the score to the last column of every row, which lands on padding for any completion shorter than the batch.",
+    "last_index_from_count": "Finds the last token as mask.sum() - 1, which is only right for right padding and breaks on left-padded rows.",
+    "kl_not_masked": "Applies the KL penalty to padding positions too, so junk log-probs in the padding change the rewards.",
+    "kl_sign_flipped": "Uses ref_logp - logp as the KL term, which rewards the policy for drifting away from the reference."
+  }
+}

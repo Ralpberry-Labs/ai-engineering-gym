@@ -1,0 +1,26 @@
+{
+ "merge_reshape_only": [
+  "test_merge_inverts_split",
+  "test_matches_per_head_loop",
+  "test_causal_never_sees_future",
+  "test_padding_mask"
+ ],
+ "no_output_projection": [
+  "test_single_head",
+  "test_matches_per_head_loop",
+  "test_causal_never_sees_future",
+  "test_padding_mask"
+ ],
+ "scale_by_model_dim": [
+  "test_matches_per_head_loop",
+  "test_causal_never_sees_future",
+  "test_padding_mask"
+ ],
+ "split_reshape_only": [
+  "test_split_heads_layout",
+  "test_merge_inverts_split",
+  "test_matches_per_head_loop",
+  "test_causal_never_sees_future",
+  "test_padding_mask"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "bool_is_number": [
+  "test_booleans_are_not_numbers"
+ ],
+ "exclusive_minimum": [
+  "test_bounds_and_enum"
+ ],
+ "ignores_additional_properties": [
+  "test_additional_properties"
+ ],
+ "no_item_recursion": [
+  "test_array_items"
+ ]
+}

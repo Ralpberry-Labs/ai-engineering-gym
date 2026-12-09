@@ -1,0 +1,28 @@
+{
+  "id": "jsonrpc-tool-server",
+  "title": "A JSON-RPC 2.0 tool server (MCP-style)",
+  "order": 110,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": [
+    "tool-use",
+    "json-rpc",
+    "mcp",
+    "protocols"
+  ],
+  "summary": "Handle raw JSON-RPC 2.0 for a minimal MCP-style tool server: initialize, tools/list, tools/call, notifications, batches and error codes.",
+  "entry": [
+    "ToolServer"
+  ],
+  "prereqs": [
+    "tool-schema-validation",
+    "tool-dispatcher"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "null_id_is_notification": "Treats \"id\": null as a notification, so a request with a null id never gets its response.",
+    "empty_array_for_notifications": "Returns '[]' for a batch of only notifications instead of sending nothing.",
+    "tool_error_as_protocol_error": "Turns a tool exception into a -32603 protocol error, so the model never sees what went wrong.",
+    "empty_batch_ignored": "Treats an empty batch like a batch of notifications and sends nothing, instead of one Invalid Request error."
+  }
+}

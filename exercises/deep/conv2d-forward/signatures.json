@@ -1,0 +1,22 @@
+{
+ "channel_order_wrong": [
+  "test_im2col_layout",
+  "test_matches_naive",
+  "test_same_padding",
+  "test_stride_and_padding"
+ ],
+ "flipped_kernel": [
+  "test_small_example",
+  "test_matches_naive",
+  "test_same_padding",
+  "test_stride_and_padding"
+ ],
+ "size_ignores_padding": [
+  "test_output_shapes",
+  "test_same_padding",
+  "test_stride_and_padding"
+ ],
+ "stride_ignored_in_window": [
+  "test_stride_and_padding"
+ ]
+}

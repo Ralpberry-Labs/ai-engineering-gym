@@ -1,0 +1,17 @@
+{
+ "bootstraps_terminal": [
+  "test_terminal_target",
+  "test_random_updates"
+ ],
+ "max_over_current_state": [
+  "test_q_learning_step",
+  "test_random_updates",
+  "test_gridworld_shortest_path"
+ ],
+ "sarsa_uses_max": [
+  "test_sarsa_uses_next_action"
+ ],
+ "updates_in_place": [
+  "test_returns_copy"
+ ]
+}

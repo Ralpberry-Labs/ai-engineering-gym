@@ -1,0 +1,22 @@
+{
+ "mask_top_left": [
+  "test_token_by_token_matches_full",
+  "test_prefill_then_decode",
+  "test_uneven_chunks"
+ ],
+ "no_mask_in_chunk": [
+  "test_prefill_then_decode",
+  "test_uneven_chunks"
+ ],
+ "overflow_off_by_one": [
+  "test_fill_to_capacity_then_overflow",
+  "test_token_by_token_matches_full"
+ ],
+ "reads_empty_slots": [
+  "test_append_and_get",
+  "test_cache_copies_inputs",
+  "test_token_by_token_matches_full",
+  "test_prefill_then_decode",
+  "test_uneven_chunks"
+ ]
+}

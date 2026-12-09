@@ -1,0 +1,14 @@
+{
+ "empty_array_for_notifications": [
+  "test_notification_only_batch"
+ ],
+ "empty_batch_ignored": [
+  "test_protocol_errors"
+ ],
+ "null_id_is_notification": [
+  "test_notifications"
+ ],
+ "tool_error_as_protocol_error": [
+  "test_tool_and_server_failures"
+ ]
+}

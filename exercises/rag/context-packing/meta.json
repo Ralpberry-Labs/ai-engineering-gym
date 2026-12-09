@@ -1,0 +1,26 @@
+{
+  "id": "context-packing",
+  "title": "Pack chunks into a token budget",
+  "order": 80,
+  "difficulty": "medium",
+  "minutes": 20,
+  "tags": [
+    "context-window",
+    "rag",
+    "prompting"
+  ],
+  "summary": "Choose retrieved chunks by score to fit an LLM token budget without splitting any, then restore document order.",
+  "entry": [
+    "pack_context"
+  ],
+  "prereqs": [
+    "chunk-text"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "stops_at_first_overflow": "Stops at the first chunk that doesn't fit, so smaller lower-scored chunks that would fit are left out.",
+    "score_order": "Returns the chunks in the order they were chosen (by score), not in document order.",
+    "strict_fit": "Uses cost < left, so a chunk that would fill the budget exactly is rejected.",
+    "ties_later_first": "Reverses an ascending sort, so among equal scores the later chunk is preferred."
+  }
+}

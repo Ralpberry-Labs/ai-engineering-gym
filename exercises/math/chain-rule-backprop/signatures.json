@@ -1,0 +1,28 @@
+{
+ "db_mean_not_sum": [
+  "test_grad_b"
+ ],
+ "dx_no_transpose": [
+  "test_small_example",
+  "test_shapes",
+  "test_grad_W",
+  "test_grad_b",
+  "test_grad_x",
+  "test_saturated_units",
+  "test_input_untouched"
+ ],
+ "mean_over_batch_only": [
+  "test_loss_is_mean_over_all",
+  "test_grad_W",
+  "test_grad_b",
+  "test_grad_x",
+  "test_saturated_units"
+ ],
+ "tanh_grad_uses_z": [
+  "test_small_example",
+  "test_grad_W",
+  "test_grad_b",
+  "test_grad_x",
+  "test_saturated_units"
+ ]
+}

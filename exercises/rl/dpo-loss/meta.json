@@ -1,0 +1,27 @@
+{
+  "id": "dpo-loss",
+  "title": "Direct preference optimization (DPO) loss",
+  "order": 90,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "dpo",
+    "preferences",
+    "alignment",
+    "rlhf"
+  ],
+  "summary": "The DPO loss from policy and reference log-probs, with beta, label smoothing, implicit rewards and the gradient for the policy log-probs.",
+  "entry": [
+    "dpo_loss"
+  ],
+  "prereqs": [
+    "reward-model-bradley-terry"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "ref_sign_flipped": "Adds the reference log-ratio instead of subtracting it, so the policy is pushed relative to the wrong anchor.",
+    "rewards_missing_beta": "Reports the implicit rewards as raw log-ratios without the beta factor.",
+    "smoothing_ignored": "Drops the label-smoothing term, so noisy preference labels are trusted completely.",
+    "naive_log_sigmoid": "Computes log(sigmoid(z)) literally, which becomes -inf (and nan gradients) once the policy is far from the reference."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "token-bucket-rate-limiter",
+  "title": "Token bucket rate limiter",
+  "order": 60,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": [
+    "rate-limiting",
+    "reliability",
+    "token-bucket"
+  ],
+  "summary": "A token bucket with an injected clock: allow bursts up to capacity, refill at a steady rate, and say how long to wait.",
+  "entry": [
+    "TokenBucket"
+  ],
+  "prereqs": [
+    "retry-with-backoff"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_cap": "Refills without capping at capacity, so an idle bucket allows a huge burst.",
+    "stale_timestamp": "Never updates the last-refill time, so every call earns the whole elapsed time again.",
+    "wait_ignores_balance": "wait_time returns n / rate and ignores the tokens already in the bucket, so callers wait too long.",
+    "clock_backwards": "Applies negative elapsed time when the clock jumps back, so tokens vanish."
+  }
+}

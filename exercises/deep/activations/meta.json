@@ -1,0 +1,18 @@
+{
+  "id": "activations",
+  "title": "ReLU, GELU and a stable sigmoid",
+  "order": 30,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": ["activations", "gelu", "relu", "numerical-stability"],
+  "summary": "Implement ReLU and GELU with their backward passes, and a sigmoid that never overflows.",
+  "entry": ["relu_forward", "relu_backward", "gelu", "gelu_backward", "sigmoid"],
+  "prereqs": ["linear-layer"],
+  "time_limit_s": 10,
+  "mutants": {
+    "relu_inplace": "Zeroes the negative entries of x in place and returns x, silently destroying the caller's activations.",
+    "relu_grad_from_dout": "Builds the ReLU mask from dout > 0 instead of x > 0, so gradients flow through dead units and get blocked at live ones.",
+    "gelu_grad_missing_term": "Drops the product-rule term from the GELU derivative and only returns 0.5 * (1 + tanh(u)) * dout.",
+    "sigmoid_exp_ratio": "Computes exp(x) / (1 + exp(x)), which is inf / inf = nan for large positive x."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "tool-call-parser",
+  "title": "Parse tool calls out of raw model text",
+  "order": 20,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "tool-use",
+    "parsing",
+    "json"
+  ],
+  "summary": "Pull JSON tool calls out of messy model output (fenced blocks or bare objects with chatter around them) and report what failed to parse.",
+  "entry": [
+    "parse_tool_calls"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "greedy_fence": "Uses a greedy (.*) for the fence body, so two fenced calls merge into one block of invalid JSON.",
+    "first_bare_only": "Stops scanning after the first bare call, so a second call later in the text is lost.",
+    "literal_eval_fallback": "Falls back to ast.literal_eval on bad JSON, so single-quoted pseudo-JSON from the model is executed as a call.",
+    "args_required": "Treats a call without an \"args\" key as malformed instead of defaulting args to {}."
+  }
+}

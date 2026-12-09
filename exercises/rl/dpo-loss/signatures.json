@@ -1,0 +1,19 @@
+{
+ "naive_log_sigmoid": [
+  "test_far_from_reference"
+ ],
+ "ref_sign_flipped": [
+  "test_policy_equals_reference",
+  "test_random_batch",
+  "test_label_smoothing",
+  "test_gradients"
+ ],
+ "rewards_missing_beta": [
+  "test_small_example",
+  "test_random_batch"
+ ],
+ "smoothing_ignored": [
+  "test_label_smoothing",
+  "test_gradients"
+ ]
+}

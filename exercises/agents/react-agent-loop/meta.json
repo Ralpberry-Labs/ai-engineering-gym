@@ -1,0 +1,27 @@
+{
+  "id": "react-agent-loop",
+  "title": "A ReAct agent loop",
+  "order": 40,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": [
+    "agents",
+    "react",
+    "tool-use",
+    "parsing"
+  ],
+  "summary": "Run Thought/Action/Observation turns against a scripted model: parse each reply, call tools, feed back observations, stop at a final answer.",
+  "entry": [
+    "run_react"
+  ],
+  "prereqs": [
+    "tool-dispatcher"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "keeps_hallucinated_observation": "Stores the whole action reply, so an observation the model invented enters the history as if it were real.",
+    "final_answer_wins": "Stops on any 'Final Answer:' even when an action came first, so the model's guessed answer is returned without running the tool.",
+    "extra_step": "Loops max_steps + 1 times, so the model is called once more than the budget allows.",
+    "quotes_kept": "Passes the action input with its surrounding quotes, so the tool searches for '\"Paris\"' instead of 'Paris'."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "reward-model-bradley-terry",
+  "title": "Reward model loss (Bradley-Terry)",
+  "order": 80,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "reward-model",
+    "rlhf",
+    "preferences",
+    "numerical-stability"
+  ],
+  "summary": "The pairwise Bradley-Terry loss that trains RLHF reward models: stable for any score gap, with gradients and preference accuracy.",
+  "entry": [
+    "bradley_terry_loss"
+  ],
+  "prereqs": [
+    "stable-softmax"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "naive_log_sigmoid": "Computes -log(1 / (1 + exp(-x))) directly, which overflows to inf when the reward model is confidently wrong.",
+    "grad_not_averaged": "Forgets the 1/B from the mean in the gradient, so the gradient is B times too large.",
+    "ties_count_as_correct": "Uses >= for accuracy, so a reward model that scores everything equal looks 100% accurate.",
+    "margin_sign_flipped": "Adds the margin instead of subtracting it, so the loss asks for a smaller gap instead of a bigger one."
+  }
+}

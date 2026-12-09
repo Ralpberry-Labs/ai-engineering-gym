@@ -1,0 +1,29 @@
+{
+  "id": "categorical-sampling",
+  "title": "Sampling from categorical distributions",
+  "order": 80,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "sampling",
+    "probability",
+    "gumbel",
+    "decoding"
+  ],
+  "summary": "Deterministic batched categorical sampling: inverse CDF from given uniforms, and Gumbel-max from given noise with masked logits.",
+  "entry": [
+    "sample_inverse_cdf",
+    "gumbel_from_uniform",
+    "sample_gumbel_max"
+  ],
+  "prereqs": [
+    "stable-softmax"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "strict_less": "Counts cdf < target instead of cdf <= target, so a zero-weight category can be picked when u lands on its empty interval.",
+    "no_normalize": "Compares u with the raw cumulative weights without scaling by the total, so unnormalized weights give the wrong category.",
+    "gumbel_argmin": "Takes argmin instead of argmax of logits + g, so it picks the least likely category (and loves masked -inf entries).",
+    "gumbel_sign": "Writes log(-log(u)) without the leading minus, which flips the noise, so samples no longer follow softmax(logits)."
+  }
+}

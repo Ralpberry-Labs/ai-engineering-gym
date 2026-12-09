@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-engineering-gym"
+version = "1.0.0"
+description = "Build AI systems from scratch: 80+ auto-graded exercises from softmax to agents, in your terminal or browser."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = ["numpy>=1.22"]
+keywords = ["ai-engineering", "machine-learning", "llm", "transformers", "agents", "rag", "exercises", "course"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Education",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+tutor = ["anthropic>=1.0"]
+
+[project.scripts]
+aigym = "aigym.cli:main"
+
+[tool.setuptools]
+packages = ["aigym", "aigym.exercises", "aigym.web"]
+include-package-data = true
+
+[tool.setuptools.package-dir]
+"aigym.exercises" = "exercises"
+"aigym.web" = "web"
+
+[tool.setuptools.package-data]
+"aigym.exercises" = ["**/*.py", "**/*.md", "**/*.json"]
+"aigym.web" = ["*"]

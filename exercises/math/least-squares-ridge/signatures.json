@@ -1,0 +1,21 @@
+{
+ "ignores_lam": [
+  "test_ridge_closed_form",
+  "test_intercept_not_shrunk",
+  "test_shrinks_with_lam",
+  "test_multi_target",
+  "test_never_inverts"
+ ],
+ "penalizes_intercept": [
+  "test_intercept_not_shrunk",
+  "test_shrinks_with_lam",
+  "test_multi_target",
+  "test_never_inverts"
+ ],
+ "predict_drops_intercept": [
+  "test_predict"
+ ],
+ "uses_inv": [
+  "test_never_inverts"
+ ]
+}

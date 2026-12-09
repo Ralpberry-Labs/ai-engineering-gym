@@ -1,0 +1,26 @@
+{
+ "ascending_sort": [
+  "test_curve_tiny",
+  "test_auc_tiny",
+  "test_curve_shape",
+  "test_ties_count_half",
+  "test_random_with_ties",
+  "test_perfect_and_inverted"
+ ],
+ "no_origin_point": [
+  "test_curve_tiny",
+  "test_curve_shape",
+  "test_all_tied"
+ ],
+ "no_tie_grouping": [
+  "test_curve_shape",
+  "test_ties_count_half",
+  "test_all_tied",
+  "test_random_with_ties"
+ ],
+ "rank_no_average": [
+  "test_ties_count_half",
+  "test_all_tied",
+  "test_random_with_ties"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "linear-regression-gd",
+  "title": "Linear regression by gradient descent",
+  "order": 20,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": ["regression", "gradient-descent", "mse", "least-squares"],
+  "summary": "MSE loss and gradient, a batch gradient descent loop with loss history, and the closed-form least-squares answer to check it against.",
+  "entry": ["mse_loss_and_grad", "fit_linear_gd", "closed_form"],
+  "prereqs": ["standard-scaler"],
+  "time_limit_s": 10,
+  "mutants": {
+    "grad_missing_two": "Drops the factor 2 from the MSE gradient, so gradients are half size and do not match the numerical gradient.",
+    "grad_sum_not_mean": "Sums the gradient over samples instead of averaging, so the step grows with n and training diverges on larger datasets.",
+    "loss_after_update": "Records the loss after each update instead of before it, so the history is shifted by one step and never shows the starting loss.",
+    "closed_form_no_intercept": "Solves least squares without a column of ones, so the closed-form bias is always 0 and the weights absorb the offset."
+  }
+}

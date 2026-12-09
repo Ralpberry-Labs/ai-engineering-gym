@@ -1,0 +1,26 @@
+{
+  "id": "ivf-index",
+  "title": "IVF vector index",
+  "order": 110,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": [
+    "vector-search",
+    "ann",
+    "faiss"
+  ],
+  "summary": "Build an inverted-file vector index: bucket vectors by nearest centroid, search nprobe buckets, return padded top-k.",
+  "entry": [
+    "IVFIndex"
+  ],
+  "prereqs": [
+    "cosine-top-k"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "ids_restart_per_add": "Numbers each add call's vectors from 0, so the second batch reuses ids and returns the wrong vectors.",
+    "probe_by_inner_product": "Picks the lists to probe by inner product with the centroid, so long centroids get probed even when they are far away.",
+    "no_padding": "Returns only as many columns as there are candidates, so the output shape isn't (Q, k) when lists are small.",
+    "ranks_by_l2": "Ranks candidates by smallest L2 distance to the query instead of largest inner product."
+  }
+}

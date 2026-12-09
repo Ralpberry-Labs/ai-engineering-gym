@@ -1,0 +1,26 @@
+{
+  "id": "mmr-diversity",
+  "title": "Maximal marginal relevance",
+  "order": 50,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "diversity",
+    "reranking",
+    "vector-search"
+  ],
+  "summary": "Pick retrieval results that are relevant but not redundant, with greedy maximal marginal relevance.",
+  "entry": [
+    "mmr"
+  ],
+  "prereqs": [
+    "cosine-top-k"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "sum_redundancy": "Penalizes the sum of similarities to all picked docs instead of the max, so the penalty grows with every pick.",
+    "lambda_swapped": "Applies lambda to the redundancy term and 1 - lambda to relevance, so lambda_=1 gives pure diversity.",
+    "dot_not_cosine": "Skips normalization and uses raw dot products, so long vectors look both more relevant and more redundant.",
+    "allows_repeat": "Never masks picked rows, so the most relevant document can be picked again and again."
+  }
+}

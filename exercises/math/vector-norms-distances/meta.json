@@ -1,0 +1,28 @@
+{
+  "id": "vector-norms-distances",
+  "title": "Vector norms and pairwise distances",
+  "order": 20,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": [
+    "linear-algebra",
+    "broadcasting",
+    "distances",
+    "numerical-stability"
+  ],
+  "summary": "L1, L2 and L-infinity norms, plus an all-pairs Euclidean distance matrix built with broadcasting and one matmul, never nan.",
+  "entry": [
+    "l1_norm",
+    "l2_norm",
+    "linf_norm",
+    "pairwise_distances"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "l1_no_abs": "Sums the raw values instead of their absolute values, so negative entries cancel and the L1 norm comes out too small.",
+    "linf_no_abs": "Takes the max of the raw values instead of their absolute values, so a large negative entry is ignored.",
+    "plus_two_ab": "Adds the cross term (+2ab) instead of subtracting it, so every distance is wrong except against the origin.",
+    "no_clamp": "Takes sqrt of the squared distances without clamping at 0, so rounding turns some self-distances into nan."
+  }
+}

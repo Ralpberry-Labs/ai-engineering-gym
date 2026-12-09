@@ -1,0 +1,18 @@
+{
+  "id": "int8-quantization",
+  "title": "Int8 per-channel quantization",
+  "order": 140,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["quantization", "inference", "int8"],
+  "summary": "Quantize weights to int8 with one scale per output channel, dequantize them, and run an int8 matmul that accumulates in int32.",
+  "entry": ["quantize_per_channel", "dequantize", "int8_matmul"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "per_tensor_scale": "Uses one scale for the whole matrix, so small channels collapse to a few integer levels next to an outlier channel.",
+    "truncates_instead_of_rounding": "Casts to int8 without rounding, which truncates toward zero and doubles the worst-case error.",
+    "int8_accumulator": "Multiplies the int8 arrays directly, so dot products wrap around past 127 instead of accumulating in int32.",
+    "zero_column_unguarded": "Divides by a zero scale for all-zero channels or rows, producing nan and garbage integers."
+  }
+}

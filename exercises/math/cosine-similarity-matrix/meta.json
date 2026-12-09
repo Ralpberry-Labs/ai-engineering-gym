@@ -1,0 +1,27 @@
+{
+  "id": "cosine-similarity-matrix",
+  "title": "Cosine similarity matrix",
+  "order": 30,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": [
+    "embeddings",
+    "similarity",
+    "broadcasting",
+    "retrieval"
+  ],
+  "summary": "Normalize embeddings and compute a batched all-pairs cosine similarity matrix that returns 0, not nan, for zero vectors.",
+  "entry": [
+    "normalize",
+    "cosine_similarity"
+  ],
+  "prereqs": [
+    "vector-norms-distances"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_eps": "Divides by the raw norm with no eps floor, so an all-zero vector turns into nan instead of 0.",
+    "normalize_axis_zero": "Always normalizes along axis 0 instead of the requested axis, so vectors do not end up unit length.",
+    "full_transpose": "Uses b.T, which reverses every axis, so batched (3-D and 4-D) inputs get mixed across the batch or crash."
+  }
+}

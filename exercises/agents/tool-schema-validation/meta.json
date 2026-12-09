@@ -1,0 +1,24 @@
+{
+  "id": "tool-schema-validation",
+  "title": "Validate tool-call arguments against a schema",
+  "order": 10,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "tool-use",
+    "json-schema",
+    "validation"
+  ],
+  "summary": "Check a model's tool-call arguments against a JSON-Schema subset and return readable error paths the model can fix.",
+  "entry": [
+    "validate"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "bool_is_number": "Treats True/False as integers and numbers because bool subclasses int, so days=True passes.",
+    "no_item_recursion": "Never looks inside arrays, so a list of wrong-typed elements is accepted.",
+    "ignores_additional_properties": "Ignores additionalProperties: False, so made-up keys slip through to the tool.",
+    "exclusive_minimum": "Uses <= for the minimum, so a value equal to the minimum is wrongly rejected."
+  }
+}

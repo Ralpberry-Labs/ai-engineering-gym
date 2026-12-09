@@ -1,0 +1,18 @@
+{
+  "id": "train-test-split-kfold",
+  "title": "Train/test split and stratified k-fold",
+  "order": 40,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": ["evaluation", "cross-validation", "data-splitting"],
+  "summary": "A seeded shuffled train/test split and a stratified k-fold generator with no overlap, full coverage and balanced classes.",
+  "entry": ["train_test_split", "stratified_kfold"],
+  "prereqs": ["standard-scaler"],
+  "time_limit_s": 10,
+  "mutants": {
+    "split_no_shuffle": "Takes the first rows as the test set without shuffling, so the split ignores the seed and inherits any ordering in the data.",
+    "floor_test_size": "Rounds the test size down instead of up, so 25% of 10 rows gives 2 test rows instead of 3.",
+    "kfold_not_stratified": "Shuffles all rows together and deals them into folds, so a rare class can be missing from some validation folds.",
+    "kfold_val_in_train": "Returns every row as training data, so validation rows also appear in train and scores are inflated."
+  }
+}

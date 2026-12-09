@@ -1,0 +1,14 @@
+{
+ "empty_miss_uncounted": [
+  "test_counters_on_empty_cache"
+ ],
+ "no_refresh_on_hit": [
+  "test_lru_eviction"
+ ],
+ "stores_reference": [
+  "test_keeps_own_copy"
+ ],
+ "strict_threshold": [
+  "test_threshold_inclusive"
+ ]
+}

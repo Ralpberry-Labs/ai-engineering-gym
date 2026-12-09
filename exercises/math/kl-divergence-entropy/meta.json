@@ -1,0 +1,29 @@
+{
+  "id": "kl-divergence-entropy",
+  "title": "Entropy, cross-entropy and KL divergence",
+  "order": 70,
+  "difficulty": "medium",
+  "minutes": 20,
+  "tags": [
+    "information-theory",
+    "losses",
+    "kl-divergence",
+    "numerical-stability"
+  ],
+  "summary": "Batched entropy, cross-entropy and KL(p||q) that stay finite with zeros in p (0 log 0 = 0) and in q (eps floor).",
+  "entry": [
+    "entropy",
+    "cross_entropy",
+    "kl_divergence"
+  ],
+  "prereqs": [
+    "stable-softmax"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "zero_log_zero_nan": "Computes p * log(p) directly, so any p == 0 gives 0 * -inf = nan.",
+    "no_eps_on_q": "Takes log(q) without the eps floor, so q == 0 where p > 0 gives inf.",
+    "kl_reversed": "Computes KL(q || p) instead of KL(p || q); KL is not symmetric, so the values are wrong.",
+    "sums_last_axis": "Always sums over the last axis and ignores the axis argument."
+  }
+}

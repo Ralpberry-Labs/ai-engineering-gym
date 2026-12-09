@@ -1,0 +1,27 @@
+{
+  "id": "conversation-memory",
+  "title": "Conversation memory under a token budget",
+  "order": 70,
+  "difficulty": "hard",
+  "minutes": 40,
+  "tags": [
+    "agents",
+    "memory",
+    "context-window",
+    "summarization"
+  ],
+  "summary": "Fit a long chat into a token budget: keep the system prompt and the newest turns, summarise the rest, never split a tool call from its results.",
+  "entry": [
+    "trim_history"
+  ],
+  "prereqs": [
+    "react-agent-loop"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "splits_tool_pairs": "Treats every message as its own unit, so a tool result can be kept while its assistant tool call is dropped.",
+    "skips_over_gap": "Continues past a unit that doesn't fit and keeps older small ones, leaving a hole in the middle of the history.",
+    "drops_system_prompt": "Treats the system prompt like any other message, so it gets summarised away.",
+    "no_summary_reserve": "Ignores summary_budget, so the kept messages plus the summary overflow the budget."
+  }
+}

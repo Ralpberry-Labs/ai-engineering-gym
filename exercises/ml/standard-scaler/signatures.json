@@ -1,0 +1,23 @@
+{
+ "inplace_center": [
+  "test_training_columns_standardized",
+  "test_test_data_uses_train_stats",
+  "test_constant_column",
+  "test_inputs_untouched"
+ ],
+ "refit_in_transform": [
+  "test_tiny_example",
+  "test_test_data_uses_train_stats"
+ ],
+ "sample_std": [
+  "test_tiny_example",
+  "test_training_columns_standardized",
+  "test_test_data_uses_train_stats",
+  "test_integer_input"
+ ],
+ "zero_var_nan": [
+  "test_tiny_example",
+  "test_constant_column",
+  "test_inverse_round_trip"
+ ]
+}

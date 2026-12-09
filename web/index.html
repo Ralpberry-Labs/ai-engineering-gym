@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering Gym · build AI from scratch, checked in your browser</title>
+<meta name="description" content="80+ hands-on exercises from softmax to agents. Write real AI code in your browser, get instant checks that name your bug, earn XP, keep a streak.">
+<meta property="og:title" content="AI Engineering Gym">
+<meta property="og:description" content="Build AI systems from scratch. Auto-graded, in your browser, no install.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="logo">∇</span> AI Engineering Gym</a>
+  <div class="search"><input id="q" type="search" placeholder="Search exercises  ( / )" autocomplete="off"><div id="qres" class="qres" hidden></div></div>
+  <nav class="stats" id="stats"></nav>
+</header>
+<main id="app"><div class="loading">Loading the gym…</div></main>
+<div id="toast" class="toast" hidden></div>
+<canvas id="confetti"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script type="importmap">
+{
+ "imports": {
+  "codemirror": "https://esm.sh/*codemirror@6",
+  "@codemirror/state": "https://esm.sh/*@codemirror/state@6",
+  "@codemirror/view": "https://esm.sh/*@codemirror/view@6",
+  "@codemirror/language": "https://esm.sh/*@codemirror/language@6",
+  "@codemirror/commands": "https://esm.sh/*@codemirror/commands@6",
+  "@codemirror/search": "https://esm.sh/*@codemirror/search@6",
+  "@codemirror/autocomplete": "https://esm.sh/*@codemirror/autocomplete@6",
+  "@codemirror/lint": "https://esm.sh/*@codemirror/lint@6",
+  "@codemirror/lang-python": "https://esm.sh/*@codemirror/lang-python@6",
+  "@codemirror/theme-one-dark": "https://esm.sh/*@codemirror/theme-one-dark@6",
+  "@lezer/common": "https://esm.sh/*@lezer/common@1",
+  "@lezer/highlight": "https://esm.sh/*@lezer/highlight@1",
+  "@lezer/lr": "https://esm.sh/*@lezer/lr@1",
+  "@lezer/python": "https://esm.sh/*@lezer/python@1",
+  "crelt": "https://esm.sh/*crelt@1",
+  "style-mod": "https://esm.sh/*style-mod@4",
+  "w3c-keyname": "https://esm.sh/*w3c-keyname@2",
+  "@marijn/find-cluster-break": "https://esm.sh/*@marijn/find-cluster-break@1",
+  "@codemirror/streamparser": "https://esm.sh/*@codemirror/streamparser@6"
+ }
+}
+</script>
+<script type="module" src="app.js?v=3"></script>
+</body>
+</html>

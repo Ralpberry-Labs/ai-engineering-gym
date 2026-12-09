@@ -1,0 +1,29 @@
+{
+  "id": "pca-via-svd",
+  "title": "PCA via SVD",
+  "order": 90,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "pca",
+    "svd",
+    "dimensionality-reduction",
+    "linear-algebra"
+  ],
+  "summary": "Fit PCA with a thin SVD: components with a deterministic sign, explained variance and ratio, plus transform and inverse transform.",
+  "entry": [
+    "pca_fit",
+    "pca_transform",
+    "pca_inverse_transform"
+  ],
+  "prereqs": [
+    "einsum-matmul"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_centering": "Runs SVD on X without subtracting the mean, so the first component points at the data's offset instead of its spread.",
+    "population_variance": "Divides S**2 by n instead of n - 1, so explained_variance is slightly too small (the ratios are unaffected).",
+    "ratio_over_top_k": "Divides by the variance of the top k components only, so the ratios always sum to 1 even when k < d.",
+    "center_in_place": "Centers with Xc = X; Xc -= mean, which subtracts the mean from the caller's X in place."
+  }
+}

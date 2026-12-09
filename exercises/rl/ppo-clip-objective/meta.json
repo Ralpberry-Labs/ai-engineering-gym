@@ -1,0 +1,28 @@
+{
+  "id": "ppo-clip-objective",
+  "title": "PPO clipped objective",
+  "order": 70,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": [
+    "ppo",
+    "policy-gradient",
+    "clipping",
+    "rlhf"
+  ],
+  "summary": "The full PPO loss over masked tokens: clipped surrogate, clipped value loss, entropy bonus, plus clip fraction and approximate KL stats.",
+  "entry": [
+    "ppo_loss"
+  ],
+  "prereqs": [
+    "gae",
+    "reinforce-baseline"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "max_not_min": "Takes the max of the clipped and unclipped surrogate, so the objective is optimistic and the clip never limits a bad update.",
+    "mean_over_padding": "Divides masked sums by the total number of entries, so padding dilutes every loss and stat.",
+    "entropy_sign_flipped": "Adds the entropy term instead of subtracting it, so minimizing the loss punishes exploration.",
+    "value_loss_min": "Takes the min of the clipped and unclipped value errors, which lets the critic ignore large errors."
+  }
+}

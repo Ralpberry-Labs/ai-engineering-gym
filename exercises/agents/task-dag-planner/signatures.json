@@ -1,0 +1,17 @@
+{
+ "cycle_with_tail": [
+  "test_cycle_path"
+ ],
+ "min_levels": [
+  "test_levels_small",
+  "test_level_waits_for_slowest_dependency",
+  "test_levels_random_dag"
+ ],
+ "misses_last_duration": [
+  "test_critical_path",
+  "test_critical_path_random"
+ ],
+ "no_unknown_check": [
+  "test_unknown_dependency"
+ ]
+}

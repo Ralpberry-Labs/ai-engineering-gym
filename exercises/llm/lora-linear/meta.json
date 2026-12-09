@@ -1,0 +1,18 @@
+{
+  "id": "lora-linear",
+  "title": "LoRA adapter: forward, merge, unmerge",
+  "order": 130,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": ["fine-tuning", "lora", "peft"],
+  "summary": "Wrap a frozen linear layer with a low-rank adapter, start it as a no-op, and merge or unmerge it for zero-overhead serving.",
+  "entry": ["LoRALinear"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "scale_alpha_only": "Scales the adapter by alpha instead of alpha / r, so changing the rank silently changes the effective learning rate and outputs.",
+    "random_b_init": "Initializes B randomly instead of with zeros, so the untrained adapter already changes the base model's outputs.",
+    "adapter_added_when_merged": "Still adds the adapter path after merging, so merged outputs count the update twice.",
+    "no_weight_copy": "Keeps a reference to the caller's weight and merges in place, so the shared base model gets modified."
+  }
+}

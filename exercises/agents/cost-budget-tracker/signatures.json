@@ -1,0 +1,17 @@
+{
+ "budget_not_inclusive": [
+  "test_exact_budget_is_allowed"
+ ],
+ "cached_double_counted": [
+  "test_cached_input",
+  "test_cached_price_fallback",
+  "test_record_and_report"
+ ],
+ "cached_free_without_price": [
+  "test_cached_price_fallback"
+ ],
+ "check_ignores_spent": [
+  "test_check_before_call",
+  "test_exact_budget_is_allowed"
+ ]
+}

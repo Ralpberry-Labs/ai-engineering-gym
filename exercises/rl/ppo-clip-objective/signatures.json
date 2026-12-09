@@ -1,0 +1,20 @@
+{
+ "entropy_sign_flipped": [
+  "test_random_batch",
+  "test_token_mask",
+  "test_entropy_bonus"
+ ],
+ "max_not_min": [
+  "test_clipping_is_pessimistic",
+  "test_random_batch",
+  "test_token_mask"
+ ],
+ "mean_over_padding": [
+  "test_token_mask"
+ ],
+ "value_loss_min": [
+  "test_value_clipping",
+  "test_random_batch",
+  "test_token_mask"
+ ]
+}

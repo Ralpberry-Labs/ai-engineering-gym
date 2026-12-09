@@ -1,0 +1,16 @@
+{
+ "decay_over_total_steps": [
+  "test_cosine_decay"
+ ],
+ "per_tensor_clip": [
+  "test_clip_small_example",
+  "test_clip_is_global"
+ ],
+ "scales_up_small_grads": [
+  "test_no_clip_when_small"
+ ],
+ "warmup_starts_at_zero": [
+  "test_warmup",
+  "test_shape_of_schedule"
+ ]
+}

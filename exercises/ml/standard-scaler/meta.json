@@ -1,0 +1,18 @@
+{
+  "id": "standard-scaler",
+  "title": "StandardScaler without leakage",
+  "order": 10,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": ["preprocessing", "normalization", "data-leakage"],
+  "summary": "Fit per-feature mean and std on training data, then transform and invert any batch with those frozen statistics.",
+  "entry": ["StandardScaler"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "sample_std": "Uses the sample std (ddof=1) instead of the population std, so scaled training columns have std slightly below 1.",
+    "refit_in_transform": "Recomputes mean and std from whatever batch is passed to transform, leaking test statistics and making test data look perfectly centred.",
+    "zero_var_nan": "Divides by a std of 0 for constant columns, so they become nan instead of 0.",
+    "inplace_center": "Centers the caller's array in place with -=, so fitting silently changes the training data."
+  }
+}

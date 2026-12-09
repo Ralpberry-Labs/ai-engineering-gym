@@ -1,0 +1,21 @@
+{
+ "expands_finished": [
+  "test_finished_beams_stop",
+  "test_matches_reference",
+  "test_length_normalization",
+  "test_deterministic_ties"
+ ],
+ "last_step_score_only": [
+  "test_beam_one_is_greedy",
+  "test_beam_beats_greedy",
+  "test_matches_reference",
+  "test_length_normalization"
+ ],
+ "length_counts_bos": [
+  "test_length_normalization"
+ ],
+ "tie_break_largest": [
+  "test_beam_one_is_greedy",
+  "test_deterministic_ties"
+ ]
+}

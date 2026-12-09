@@ -1,0 +1,17 @@
+{
+ "articles_as_substrings": [
+  "test_normalize_basic",
+  "test_normalize_punctuation_deleted",
+  "test_normalize_whole_word_articles",
+  "test_f1_partial"
+ ],
+ "mean_over_golds": [
+  "test_f1_max_over_golds"
+ ],
+ "punct_to_space": [
+  "test_normalize_punctuation_deleted"
+ ],
+ "set_overlap": [
+  "test_f1_duplicate_tokens"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "global_rng": [
+  "test_seeded_rng"
+ ],
+ "he_lecun_variance": [
+  "test_he_std",
+  "test_he_uses_fan_in",
+  "test_deep_relu_stack"
+ ],
+ "he_uses_fan_out": [
+  "test_he_uses_fan_in"
+ ],
+ "xavier_std_as_bound": [
+  "test_xavier_bound",
+  "test_xavier_variance"
+ ]
+}

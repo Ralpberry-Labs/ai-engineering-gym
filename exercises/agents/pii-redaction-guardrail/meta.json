@@ -1,0 +1,26 @@
+{
+  "id": "pii-redaction-guardrail",
+  "title": "PII redaction guardrail",
+  "order": 90,
+  "difficulty": "medium",
+  "minutes": 35,
+  "tags": [
+    "guardrails",
+    "privacy",
+    "regex",
+    "luhn"
+  ],
+  "summary": "Replace emails, phone numbers, Luhn-valid card numbers and API keys with numbered placeholders, and restore them afterwards.",
+  "entry": [
+    "redact",
+    "restore"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_luhn": "Redacts every 13-19 digit number as a card without the Luhn check, so order and invoice numbers vanish.",
+    "new_number_each_time": "Gives every occurrence a new placeholder, so the same email twice looks like two different people.",
+    "shared_counter": "Numbers placeholders with one counter across all types, giving [PHONE_2] for the first phone after an email.",
+    "luhn_from_left": "Runs the Luhn doubling from the left, so valid 16-digit cards fail the check and are not redacted."
+  }
+}

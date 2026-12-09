@@ -1,0 +1,25 @@
+{
+ "kl_not_masked": [
+  "test_right_padding",
+  "test_left_padding",
+  "test_padding_junk_ignored",
+  "test_row_sums"
+ ],
+ "kl_sign_flipped": [
+  "test_small_example",
+  "test_right_padding",
+  "test_left_padding",
+  "test_padding_junk_ignored",
+  "test_row_sums"
+ ],
+ "last_index_from_count": [
+  "test_left_padding",
+  "test_padding_junk_ignored"
+ ],
+ "score_on_last_column": [
+  "test_small_example",
+  "test_right_padding",
+  "test_padding_junk_ignored",
+  "test_empty_row_and_zero_coef"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "perplexity",
+  "title": "Perplexity with padding",
+  "order": 120,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": ["evaluation", "cross-entropy", "language-modeling"],
+  "summary": "Score a causal language model: shift targets by one, skip padding with ignore_index, average over tokens and stay stable for huge logits.",
+  "entry": ["token_nll", "perplexity"],
+  "prereqs": ["stable-softmax"],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_shift": "Scores the logits at position t against token t instead of token t + 1, so a perfect next-token model looks bad.",
+    "log_of_softmax": "Computes log(softmax) with a raw exp, so logits in the hundreds overflow to inf and nan.",
+    "divides_by_all_positions": "Divides by every position, padding included, so padding makes the model look better than it is.",
+    "mean_of_sequence_means": "Averages per-sequence means, so short sequences count as much as long ones in a batch."
+  }
+}

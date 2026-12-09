@@ -1,0 +1,20 @@
+{
+ "eps_outside_sqrt": [
+  "test_rms_norm_eps_inside_sqrt",
+  "test_mlp_block"
+ ],
+ "missing_residual": [
+  "test_mlp_block"
+ ],
+ "silu_on_up_branch": [
+  "test_swiglu_hand",
+  "test_swiglu_random",
+  "test_mlp_block"
+ ],
+ "subtracts_mean": [
+  "test_rms_norm_hand",
+  "test_rms_norm_batch",
+  "test_rms_norm_keeps_the_mean",
+  "test_mlp_block"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "log_of_softmax": [
+  "test_log_softmax_stays_finite"
+ ],
+ "no_max_shift": [
+  "test_huge_logits"
+ ],
+ "wrong_axis": [
+  "test_sums_to_one",
+  "test_huge_logits",
+  "test_any_axis",
+  "test_log_softmax_matches"
+ ]
+}

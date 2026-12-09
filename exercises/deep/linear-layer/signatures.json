@@ -1,0 +1,16 @@
+{
+ "db_mean": [
+  "test_db_gradcheck"
+ ],
+ "dw_transposed": [
+  "test_backward_shapes",
+  "test_dW_gradcheck",
+  "test_single_example"
+ ],
+ "torch_layout": [
+  "test_forward_small",
+  "test_forward_batch",
+  "test_single_example",
+  "test_inputs_untouched"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "causal_top_left": [
+  "test_causal_with_cached_keys"
+ ],
+ "mask_after_softmax": [
+  "test_padding_mask",
+  "test_causal_square",
+  "test_causal_with_cached_keys",
+  "test_huge_scores_and_inputs"
+ ],
+ "nan_on_empty_row": [
+  "test_fully_masked_row"
+ ],
+ "no_scaling": [
+  "test_hand_example",
+  "test_matches_reference",
+  "test_padding_mask",
+  "test_causal_square",
+  "test_causal_with_cached_keys",
+  "test_fully_masked_row",
+  "test_huge_scores_and_inputs"
+ ]
+}

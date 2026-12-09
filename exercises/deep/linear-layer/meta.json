@@ -1,0 +1,17 @@
+{
+  "id": "linear-layer",
+  "title": "Linear layer: forward and backward",
+  "order": 20,
+  "difficulty": "medium",
+  "minutes": 20,
+  "tags": ["linear-layer", "backprop", "matrix-calculus"],
+  "summary": "Implement the fully connected layer y = xW + b over a batch, and its backward pass that returns dx, dW and db.",
+  "entry": ["linear_forward", "linear_backward"],
+  "prereqs": ["scalar-autograd"],
+  "time_limit_s": 10,
+  "mutants": {
+    "db_mean": "Averages dout over the batch for db instead of summing, so the bias gradient is N times too small.",
+    "dw_transposed": "Computes dW as dout.T @ x, which has shape (H, D) instead of (D, H).",
+    "torch_layout": "Treats W as PyTorch's (out, in) layout and computes x @ W.T + b, which is wrong for this (in, out) layout."
+  }
+}

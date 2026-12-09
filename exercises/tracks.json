@@ -1,0 +1,18 @@
+{
+  "tracks": [
+    {"id": "math", "icon": "∑", "title": "Math That Models Run On",
+     "blurb": "Vectors, softmax, gradients, probability and the numerical tricks that keep models from blowing up."},
+    {"id": "ml", "icon": "◎", "title": "Classic Machine Learning",
+     "blurb": "Regression, trees, clustering and metrics: the baselines every AI engineer should beat on purpose."},
+    {"id": "deep", "icon": "⧉", "title": "Deep Learning From Scratch",
+     "blurb": "Autograd, layers, losses, optimizers and normalization, in plain NumPy, then train a real network."},
+    {"id": "llm", "icon": "◈", "title": "Transformers & LLMs",
+     "blurb": "Tokenizers, attention, RoPE, KV caches, sampling and LoRA: the parts inside every modern LLM."},
+    {"id": "rag", "icon": "⌕", "title": "Retrieval, RAG & Evals",
+     "blurb": "Chunking, BM25, vector search, rank fusion, caching and the metrics that tell you if any of it works."},
+    {"id": "agents", "icon": "⚙", "title": "Agents & Tool Use",
+     "blurb": "Tool schemas, agent loops, planners, memory, guardrails and budgets: the engineering around the model."},
+    {"id": "rl", "icon": "↻", "title": "RL & Alignment",
+     "blurb": "Returns, advantages, policy gradients, PPO, reward models, DPO and GRPO: how models learn from feedback."}
+  ]
+}

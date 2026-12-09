@@ -1,0 +1,18 @@
+{
+  "id": "decision-stump-gini",
+  "title": "Gini impurity and the best split",
+  "order": 90,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["decision-trees", "gini", "classification"],
+  "summary": "Gini impurity and an exhaustive best-split search over every feature and midpoint threshold, the core step of every decision tree.",
+  "entry": ["gini", "best_split"],
+  "prereqs": ["classification-metrics"],
+  "time_limit_s": 10,
+  "mutants": {
+    "threshold_at_value": "Uses the data values themselves as thresholds instead of midpoints between neighbouring values, so the threshold sits on a training point.",
+    "unweighted_children": "Averages the two child impurities equally instead of weighting them by size, so tiny pure children look as good as big ones.",
+    "tie_prefers_last": "Replaces the best split on equal gain, so ties go to the last feature/threshold instead of the first.",
+    "returns_zero_gain_split": "Returns a split even when no split reduces impurity, instead of (None, None, 0.0)."
+  }
+}

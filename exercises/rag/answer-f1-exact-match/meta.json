@@ -1,0 +1,26 @@
+{
+  "id": "answer-f1-exact-match",
+  "title": "Answer exact match and token F1",
+  "order": 70,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": [
+    "evaluation",
+    "qa",
+    "metrics"
+  ],
+  "summary": "Grade generated answers the SQuAD way: normalize, then exact match and token F1, best over several gold answers.",
+  "entry": [
+    "normalize_answer",
+    "exact_match",
+    "f1_score"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "articles_as_substrings": "Removes 'a', 'an' and 'the' without word boundaries, so 'banana' and 'theory' get mangled.",
+    "punct_to_space": "Replaces punctuation with a space instead of deleting it, so \"don't\" splits into two tokens.",
+    "set_overlap": "Counts shared tokens with sets, so repeated tokens are only counted once and F1 comes out too low.",
+    "mean_over_golds": "Averages F1 over the gold answers instead of taking the max, so extra valid golds lower the score."
+  }
+}

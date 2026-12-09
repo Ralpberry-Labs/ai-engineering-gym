@@ -1,0 +1,27 @@
+{
+  "id": "gae",
+  "title": "Generalized advantage estimation (GAE)",
+  "order": 50,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "advantages",
+    "gae",
+    "actor-critic",
+    "ppo"
+  ],
+  "summary": "GAE advantages and value targets over batched rollouts with episode ends and bootstrap values, exactly as PPO computes them.",
+  "entry": [
+    "gae"
+  ],
+  "prereqs": [
+    "discounted-returns"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "next_value_not_masked": "Masks the recursion at a done but still adds gamma * V(s_{t+1}) to the TD error, so the next episode's first value leaks in.",
+    "lambda_missing": "Leaves lambda out of the recursion, so every setting behaves like lambda=1 (high-variance Monte Carlo advantages).",
+    "last_value_ignored": "Uses 0 for the value after the last step, so truncated rollouts look like they ended there.",
+    "returns_minus_values": "Builds the value targets as advantages minus values instead of plus, so the critic is trained toward the wrong numbers."
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "drops_system_prompt": [
+  "test_basic_trim",
+  "test_tool_results_stay_with_their_call",
+  "test_keeps_an_unbroken_suffix",
+  "test_reserves_room_for_summary",
+  "test_nothing_fits",
+  "test_input_untouched"
+ ],
+ "no_summary_reserve": [
+  "test_reserves_room_for_summary",
+  "test_no_system_prompt"
+ ],
+ "skips_over_gap": [
+  "test_tool_results_stay_with_their_call",
+  "test_keeps_an_unbroken_suffix",
+  "test_nothing_fits"
+ ],
+ "splits_tool_pairs": [
+  "test_tool_results_stay_with_their_call"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "luhn_from_left": [
+  "test_numbering_per_type",
+  "test_cards_need_luhn",
+  "test_restore"
+ ],
+ "new_number_each_time": [
+  "test_repeats_share_a_placeholder"
+ ],
+ "no_luhn": [
+  "test_cards_need_luhn",
+  "test_ordinary_numbers_survive"
+ ],
+ "shared_counter": [
+  "test_email_and_phone",
+  "test_numbering_per_type",
+  "test_restore"
+ ]
+}

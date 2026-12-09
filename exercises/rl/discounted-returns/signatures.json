@@ -1,0 +1,23 @@
+{
+ "done_off_by_one": [
+  "test_single_episode",
+  "test_done_resets",
+  "test_bootstrap",
+  "test_batch"
+ ],
+ "ignores_dones": [
+  "test_done_resets",
+  "test_bootstrap",
+  "test_batch"
+ ],
+ "never_bootstraps": [
+  "test_bootstrap",
+  "test_batch"
+ ],
+ "writes_into_rewards": [
+  "test_single_episode",
+  "test_bootstrap",
+  "test_batch",
+  "test_inputs_untouched"
+ ]
+}

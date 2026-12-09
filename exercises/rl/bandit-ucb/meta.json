@@ -1,0 +1,26 @@
+{
+  "id": "bandit-ucb",
+  "title": "Bandits: epsilon-greedy, UCB1 and running means",
+  "order": 20,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": [
+    "bandits",
+    "exploration",
+    "ucb"
+  ],
+  "summary": "Pick arms with epsilon-greedy and UCB1 and keep incremental value estimates: the explore/exploit core of RL and online A/B tests.",
+  "entry": [
+    "epsilon_greedy",
+    "ucb1",
+    "update_estimate"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "explore_flipped": "Explores when the draw is above epsilon instead of below, so epsilon=0.1 explores 90% of the time.",
+    "ucb_no_sqrt": "Drops the square root in the UCB bonus, so the exploration term has the wrong size and the wrong arm wins.",
+    "count_before_increment": "Divides by the old count instead of the new one, so the first reward divides by zero and later means are too big.",
+    "updates_in_place": "Writes the new estimate into the caller's q and counts arrays instead of returning fresh copies."
+  }
+}

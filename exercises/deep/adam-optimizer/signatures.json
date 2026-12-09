@@ -1,0 +1,22 @@
+{
+ "coupled_weight_decay": [
+  "test_decoupled_weight_decay",
+  "test_weight_decay_with_grads"
+ ],
+ "mutates_state": [
+  "test_pure_function"
+ ],
+ "no_bias_correction": [
+  "test_first_step_size",
+  "test_several_steps",
+  "test_weight_decay_with_grads"
+ ],
+ "t_after_use": [
+  "test_first_step_size",
+  "test_several_steps",
+  "test_decoupled_weight_decay",
+  "test_weight_decay_with_grads",
+  "test_pure_function",
+  "test_minimizes_rosenbrock"
+ ]
+}

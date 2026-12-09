@@ -1,0 +1,26 @@
+{
+ "ignores_positions": [
+  "test_hand_example",
+  "test_two_dim_turns_forward",
+  "test_per_sequence_positions",
+  "test_score_depends_on_offset_only"
+ ],
+ "interleaved_pairs": [
+  "test_hand_example",
+  "test_matches_reference",
+  "test_per_sequence_positions"
+ ],
+ "rotates_in_place": [
+  "test_two_dim_turns_forward",
+  "test_matches_reference",
+  "test_per_sequence_positions",
+  "test_score_depends_on_offset_only",
+  "test_odd_head_dim_and_input"
+ ],
+ "wrong_rotation_sign": [
+  "test_hand_example",
+  "test_two_dim_turns_forward",
+  "test_matches_reference",
+  "test_per_sequence_positions"
+ ]
+}

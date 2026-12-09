@@ -1,0 +1,17 @@
+{
+ "divides_by_all_positions": [
+  "test_padding_is_ignored",
+  "test_batch_is_token_weighted"
+ ],
+ "log_of_softmax": [
+  "test_nll_huge_logits"
+ ],
+ "mean_of_sequence_means": [
+  "test_batch_is_token_weighted"
+ ],
+ "no_shift": [
+  "test_shift_by_one",
+  "test_padding_is_ignored",
+  "test_batch_is_token_weighted"
+ ]
+}

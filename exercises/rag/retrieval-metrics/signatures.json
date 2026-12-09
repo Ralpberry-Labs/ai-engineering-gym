@@ -1,0 +1,23 @@
+{
+ "counts_empty_queries": [
+  "test_hand_example",
+  "test_skips_queries_without_relevant",
+  "test_random_batch"
+ ],
+ "ideal_from_retrieved": [
+  "test_hand_example",
+  "test_ideal_includes_unretrieved",
+  "test_mrr_cutoff",
+  "test_random_batch"
+ ],
+ "linear_gain": [
+  "test_hand_example",
+  "test_graded_gain",
+  "test_random_batch"
+ ],
+ "precision_over_retrieved": [
+  "test_hand_example",
+  "test_precision_divides_by_k",
+  "test_random_batch"
+ ]
+}

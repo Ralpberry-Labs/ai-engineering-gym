@@ -1,0 +1,20 @@
+{
+ "fancy_index_bug": [
+  "test_small_example",
+  "test_gradient_gradcheck",
+  "test_rows_sum_to_zero"
+ ],
+ "grad_not_divided": [
+  "test_small_example",
+  "test_gradient_gradcheck"
+ ],
+ "loss_sum": [
+  "test_small_example",
+  "test_uniform_logits",
+  "test_loss_is_batch_mean",
+  "test_huge_logits"
+ ],
+ "no_max_shift": [
+  "test_huge_logits"
+ ]
+}

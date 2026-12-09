@@ -1,0 +1,27 @@
+{
+  "id": "numerical-gradient",
+  "title": "Numerical gradients and gradient checking",
+  "order": 50,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "gradients",
+    "finite-differences",
+    "testing",
+    "autograd"
+  ],
+  "summary": "Central-difference gradients for any array shape and a relative-error gradcheck, the tool for proving a backward pass is right.",
+  "entry": [
+    "numerical_gradient",
+    "rel_error",
+    "gradcheck"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "forward_difference": "Uses the one-sided difference (f(x+eps) - f(x)) / eps, which is only O(eps) accurate.",
+    "no_float_cast": "Copies x without converting to float, so on an integer array x[i] + eps rounds back to x[i] and the gradient is 0.",
+    "no_restore": "Never puts the old value back, so later evaluations see earlier entries still shifted by -eps.",
+    "rel_error_no_floor": "Divides by the raw norm sum, so comparing two all-zero gradients gives 0/0 = nan."
+  }
+}

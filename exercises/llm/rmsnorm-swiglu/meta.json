@@ -1,0 +1,18 @@
+{
+  "id": "rmsnorm-swiglu",
+  "title": "RMSNorm and SwiGLU feed-forward",
+  "order": 40,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": ["transformer", "normalization", "feed-forward", "llama"],
+  "summary": "Write Llama's RMSNorm, its SwiGLU feed-forward layer, and the pre-norm residual block that joins them.",
+  "entry": ["rms_norm", "swiglu_ffn", "mlp_block"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "subtracts_mean": "Centers x before normalizing, which is LayerNorm, not RMSNorm: a constant row turns into zeros.",
+    "eps_outside_sqrt": "Adds eps after the square root instead of inside it, so small activations are scaled very differently from the reference.",
+    "silu_on_up_branch": "Applies SiLU to the up projection instead of the gate projection, so loaded gate/up weights do the wrong jobs.",
+    "missing_residual": "Returns ffn(norm(x)) without adding x back, which drops the residual stream."
+  }
+}

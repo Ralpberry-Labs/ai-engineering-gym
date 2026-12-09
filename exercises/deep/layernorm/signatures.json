@@ -1,0 +1,22 @@
+{
+ "backward_missing_mean_term": [
+  "test_dx_gradcheck",
+  "test_param_grads_3d"
+ ],
+ "dgamma_first_axis_only": [
+  "test_param_grads_3d"
+ ],
+ "eps_outside_sqrt": [
+  "test_gamma_beta_and_1d",
+  "test_small_scale_and_constant",
+  "test_param_grads_3d"
+ ],
+ "wrong_axis": [
+  "test_small_example",
+  "test_each_vector_normalized",
+  "test_gamma_beta_and_1d",
+  "test_small_scale_and_constant",
+  "test_dx_gradcheck",
+  "test_param_grads_3d"
+ ]
+}

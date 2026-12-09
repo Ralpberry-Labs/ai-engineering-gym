@@ -1,0 +1,27 @@
+{
+  "id": "cost-budget-tracker",
+  "title": "Cost and budget tracker for model calls",
+  "order": 100,
+  "difficulty": "easy",
+  "minutes": 25,
+  "tags": [
+    "cost",
+    "budgets",
+    "observability"
+  ],
+  "summary": "Price model calls from a per-million-token table with cached input, stop calls that would bust the budget, and report spend per model.",
+  "entry": [
+    "CostTracker",
+    "BudgetExceeded"
+  ],
+  "prereqs": [
+    "token-bucket-rate-limiter"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "cached_double_counted": "Charges the full input price for all input tokens and the cached price on top, so cached calls cost more instead of less.",
+    "budget_not_inclusive": "Uses >= when checking the budget, so a call that exactly uses up the budget is refused.",
+    "check_ignores_spent": "Compares only the new estimate with the budget, forgetting what was already spent, so the budget never runs out.",
+    "cached_free_without_price": "Charges nothing for cached tokens when the model has no cached price, instead of the normal input price."
+  }
+}

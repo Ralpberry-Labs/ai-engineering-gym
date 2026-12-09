@@ -1,0 +1,16 @@
+{
+ "gumbel_argmin": [
+  "test_gumbel_max_small",
+  "test_gumbel_max_distribution"
+ ],
+ "gumbel_sign": [
+  "test_gumbel_noise",
+  "test_gumbel_max_distribution"
+ ],
+ "no_normalize": [
+  "test_unnormalized_weights"
+ ],
+ "strict_less": [
+  "test_zero_weight_never_chosen"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "gelu_grad_missing_term": [
+  "test_gelu_backward_gradcheck"
+ ],
+ "relu_grad_from_dout": [
+  "test_relu_small",
+  "test_relu_batch_shapes"
+ ],
+ "relu_inplace": [
+  "test_relu_batch_shapes",
+  "test_inputs_untouched"
+ ],
+ "sigmoid_exp_ratio": [
+  "test_sigmoid_extremes"
+ ]
+}

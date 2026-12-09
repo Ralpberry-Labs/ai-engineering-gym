@@ -1,0 +1,18 @@
+{
+  "id": "conv2d-forward",
+  "title": "Conv2d forward with im2col",
+  "order": 110,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": ["convolution", "im2col", "cnn", "vectorization"],
+  "summary": "A batched NCHW conv2d with stride and zero padding, turned into one big matrix multiply with im2col.",
+  "entry": ["im2col", "conv2d_forward"],
+  "prereqs": ["linear-layer"],
+  "time_limit_s": 10,
+  "mutants": {
+    "flipped_kernel": "Flips the kernel (true mathematical convolution), but deep learning conv layers compute cross-correlation, so outputs differ for asymmetric kernels.",
+    "size_ignores_padding": "Computes the output size without the 2 * padding term, so padded convolutions come out too small.",
+    "stride_ignored_in_window": "Takes consecutive windows instead of stepping by the stride when gathering patches, so strided outputs read the wrong pixels.",
+    "channel_order_wrong": "Orders each im2col row as (kh, kw, c) instead of (c, kh, kw), which does not match w.reshape(F, -1) when there is more than one channel."
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "center_in_place": [
+  "test_input_untouched"
+ ],
+ "no_centering": [
+  "test_points_on_a_line",
+  "test_matches_covariance",
+  "test_variance_ratio",
+  "test_transform_and_inverse"
+ ],
+ "population_variance": [
+  "test_points_on_a_line",
+  "test_matches_covariance"
+ ],
+ "ratio_over_top_k": [
+  "test_variance_ratio"
+ ]
+}

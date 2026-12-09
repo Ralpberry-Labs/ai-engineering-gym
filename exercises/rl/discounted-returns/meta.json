@@ -1,0 +1,24 @@
+{
+  "id": "discounted-returns",
+  "title": "Discounted returns with episode boundaries",
+  "order": 10,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": [
+    "returns",
+    "discounting",
+    "rollouts"
+  ],
+  "summary": "Discounted returns for a batch of rollouts: reset at episode ends and bootstrap the cut-off tail with a value estimate.",
+  "entry": [
+    "discounted_returns"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "ignores_dones": "Never resets at episode ends, so reward from the next episode leaks into the return of the previous one.",
+    "done_off_by_one": "Reads the done flag of the next step instead of the current one, so the cut happens one step too early.",
+    "never_bootstraps": "Ignores last_value, so rollouts cut off mid-episode are treated as if the episode ended there.",
+    "writes_into_rewards": "Uses np.asarray on a float rewards array and writes the returns into it, overwriting the caller's rewards."
+  }
+}

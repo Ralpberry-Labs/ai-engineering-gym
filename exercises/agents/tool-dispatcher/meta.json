@@ -1,0 +1,27 @@
+{
+  "id": "tool-dispatcher",
+  "title": "Tool registry and safe dispatcher",
+  "order": 30,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "tool-use",
+    "registry",
+    "error-handling",
+    "timeouts"
+  ],
+  "summary": "Register tools with a decorator, dispatch calls, and turn unknown tools, bad arguments, crashes and runaway tools into observations.",
+  "entry": [
+    "ToolRegistry"
+  ],
+  "prereqs": [
+    "tool-call-parser"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "off_by_one_budget": "Times out when the yield count reaches max_steps, so a tool using exactly its budget is cut off.",
+    "no_close_on_timeout": "Abandons a timed-out generator without close(), so its finally block never releases the resource.",
+    "ignores_tool_budget": "Always uses the registry default and ignores a tool's own max_steps.",
+    "no_argument_check": "Calls the tool without checking its arguments, so a wrong call shows up as a raw TypeError instead of 'bad arguments'."
+  }
+}

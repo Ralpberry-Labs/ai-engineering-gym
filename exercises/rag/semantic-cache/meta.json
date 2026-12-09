@@ -1,0 +1,26 @@
+{
+  "id": "semantic-cache",
+  "title": "Semantic cache with LRU eviction",
+  "order": 100,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "caching",
+    "embeddings",
+    "latency"
+  ],
+  "summary": "Skip repeated LLM calls by returning cached answers for similar query embeddings, with LRU eviction and hit counters.",
+  "entry": [
+    "SemanticCache"
+  ],
+  "prereqs": [
+    "cosine-top-k"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_refresh_on_hit": "Doesn't move an entry to the most-recently-used end on a hit, so eviction is first-in-first-out and popular entries get evicted.",
+    "empty_miss_uncounted": "Returns None on an empty cache without counting a miss, so the hit rate looks better than it is.",
+    "strict_threshold": "Uses > instead of >=, so a query whose similarity equals the threshold misses.",
+    "stores_reference": "Normalizes the caller's array in place and stores it without copying, so if the caller reuses its buffer the cached key silently changes."
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "dot_not_cosine": [
+  "test_small_example",
+  "test_random_matches_brute_force",
+  "test_scale_invariant",
+  "test_ties_lower_index_first",
+  "test_zero_vectors"
+ ],
+ "no_zero_guard": [
+  "test_zero_vectors"
+ ],
+ "query_not_normalized": [
+  "test_random_matches_brute_force",
+  "test_scale_invariant"
+ ],
+ "reversed_ties": [
+  "test_ties_lower_index_first"
+ ]
+}

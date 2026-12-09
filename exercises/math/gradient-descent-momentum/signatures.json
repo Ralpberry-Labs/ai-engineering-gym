@@ -1,0 +1,24 @@
+{
+ "drops_x0": [
+  "test_gd_one_step",
+  "test_momentum_two_steps",
+  "test_nesterov_two_steps",
+  "test_trajectory_shape",
+  "test_matches_reference",
+  "test_rosenbrock"
+ ],
+ "ema_momentum": [
+  "test_momentum_two_steps",
+  "test_matches_reference",
+  "test_narrow_bowl",
+  "test_rosenbrock"
+ ],
+ "mutates_x0": [
+  "test_matches_reference",
+  "test_x0_untouched"
+ ],
+ "nesterov_no_lookahead": [
+  "test_nesterov_two_steps",
+  "test_matches_reference"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "extra_step": [
+  "test_max_steps"
+ ],
+ "final_answer_wins": [
+  "test_action_before_answer_wins"
+ ],
+ "keeps_hallucinated_observation": [
+  "test_hallucinated_observation_is_cut"
+ ],
+ "quotes_kept": [
+  "test_quoted_input"
+ ]
+}

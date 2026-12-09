@@ -1,0 +1,24 @@
+{
+  "id": "retry-with-backoff",
+  "title": "Retry with exponential backoff and jitter",
+  "order": 50,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": [
+    "reliability",
+    "retries",
+    "backoff"
+  ],
+  "summary": "Retry flaky LLM and tool calls with capped exponential backoff, full jitter, retryable-error filtering and Retry-After hints.",
+  "entry": [
+    "retry"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "sleeps_after_last": "Sleeps before checking whether attempts are used up, so it waits once more after the final failure for nothing.",
+    "no_cap": "Never applies max_delay, so the delay keeps doubling to minutes or hours.",
+    "retries_everything": "Catches every Exception instead of only retry_on, so permanent errors like a bad request are retried.",
+    "no_jitter": "Sleeps the full capped delay without multiplying by rng.random(), so clients that fail together retry in lockstep."
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "backward_missing_terms": [
+  "test_dx_gradcheck"
+ ],
+ "eval_uses_batch_stats": [
+  "test_eval_uses_running_stats"
+ ],
+ "momentum_swapped": [
+  "test_running_stats_update"
+ ],
+ "unbiased_var": [
+  "test_train_normalizes",
+  "test_gamma_beta",
+  "test_running_stats_update",
+  "test_dx_gradcheck",
+  "test_dgamma_dbeta_gradcheck"
+ ]
+}

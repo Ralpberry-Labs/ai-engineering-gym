@@ -1,0 +1,26 @@
+{
+  "id": "value-iteration",
+  "title": "Policy evaluation and value iteration",
+  "order": 30,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "mdp",
+    "dynamic-programming",
+    "bellman"
+  ],
+  "summary": "Solve a small MDP exactly: evaluate a fixed policy, then run value iteration to get the optimal values and greedy policy.",
+  "entry": [
+    "policy_evaluation",
+    "value_iteration"
+  ],
+  "prereqs": [
+    "discounted-returns"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "wrong_next_state_axis": "Contracts P with V over the current-state axis, so each state is valued by where it came from, not where it goes.",
+    "eval_ignores_policy": "policy_evaluation takes the max over actions, returning optimal values instead of the values of the given policy.",
+    "stop_test_flipped": "Breaks out of the loop while the values are still changing, so value iteration returns after one sweep."
+  }
+}

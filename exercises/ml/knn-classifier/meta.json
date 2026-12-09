@@ -1,0 +1,18 @@
+{
+  "id": "knn-classifier",
+  "title": "k-nearest-neighbour classifier",
+  "order": 80,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["classification", "nearest-neighbors", "vectorization"],
+  "summary": "Vectorized pairwise distances, k-NN majority vote with a deterministic tie break, and optional inverse-distance weighting.",
+  "entry": ["pairwise_sq_dists", "knn_predict"],
+  "prereqs": ["standard-scaler"],
+  "time_limit_s": 10,
+  "mutants": {
+    "tie_break_largest": "Breaks vote ties toward the largest label instead of the smallest, so predictions change with label numbering.",
+    "skips_nearest": "Takes neighbours 1..k instead of 0..k-1 (a leave-one-out habit), so the closest training point never votes.",
+    "weights_squared": "Weights votes by 1/distance^2 instead of 1/distance, which over-trusts the nearest neighbour.",
+    "zero_distance_inf": "Divides by a distance of 0 when the query equals a training point, giving inf/nan votes instead of letting exact matches decide."
+  }
+}

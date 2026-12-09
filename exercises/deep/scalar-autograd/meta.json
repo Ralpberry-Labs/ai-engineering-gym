@@ -1,0 +1,18 @@
+{
+  "id": "scalar-autograd",
+  "title": "Scalar autograd engine",
+  "order": 10,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": ["autograd", "backprop", "computational-graph"],
+  "summary": "Build a tiny reverse-mode autodiff engine: a Value class that records operations and backpropagates gradients in topological order.",
+  "entry": ["Value"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "grad_overwrite": "Uses = instead of += when passing gradients back, so a value used twice keeps only the last gradient it received.",
+    "no_topo_sort": "Backpropagates by recursing into children right away, so a node shared by two paths runs its backward step twice and its inputs get double gradients.",
+    "tanh_grad_wrong": "Uses 1 - x**2 with the tanh input x instead of 1 - t**2 with the tanh output t, so tanh gradients are wrong.",
+    "pow_grad_wrong": "Gives x**n the gradient n * x**n instead of n * x**(n-1), which also breaks division."
+  }
+}

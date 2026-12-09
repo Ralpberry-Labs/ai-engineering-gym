@@ -1,0 +1,19 @@
+{
+ "eval_ignores_policy": [
+  "test_two_state_example",
+  "test_policy_evaluation"
+ ],
+ "stop_test_flipped": [
+  "test_two_state_example",
+  "test_optimal_values",
+  "test_greedy_policy_is_optimal",
+  "test_corridor"
+ ],
+ "wrong_next_state_axis": [
+  "test_two_state_example",
+  "test_policy_evaluation",
+  "test_optimal_values",
+  "test_greedy_policy_is_optimal",
+  "test_corridor"
+ ]
+}

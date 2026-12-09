@@ -1,0 +1,20 @@
+{
+ "kl_reversed": [
+  "test_small_example",
+  "test_zero_log_zero",
+  "test_kl_random",
+  "test_identity",
+  "test_q_has_zeros",
+  "test_axis_and_batch"
+ ],
+ "no_eps_on_q": [
+  "test_q_has_zeros"
+ ],
+ "sums_last_axis": [
+  "test_axis_and_batch"
+ ],
+ "zero_log_zero_nan": [
+  "test_small_example",
+  "test_zero_log_zero"
+ ]
+}

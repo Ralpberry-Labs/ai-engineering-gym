@@ -1,0 +1,28 @@
+{
+  "id": "grpo-advantages",
+  "title": "GRPO group advantages and k3 KL",
+  "order": 100,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "grpo",
+    "advantages",
+    "kl-divergence",
+    "reasoning-models"
+  ],
+  "summary": "Group-relative advantages for GRPO (normalize rewards within each prompt's completions) and the per-token k3 KL penalty to a reference model.",
+  "entry": [
+    "group_advantages",
+    "k3_kl"
+  ],
+  "prereqs": [
+    "reinforce-baseline"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "global_normalization": "Normalizes with the mean and std of the whole batch, so easy prompts look good and hard prompts look bad regardless of the completion.",
+    "population_std": "Uses the population std (ddof=0) instead of the sample std the spec asks for, so every advantage is slightly too large.",
+    "no_std_epsilon": "Divides by the raw std, so a group where every completion got the same reward produces nan advantages.",
+    "k3_ratio_flipped": "Uses r = logp - ref_logp instead of ref_logp - logp, which estimates the KL in the other direction."
+  }
+}

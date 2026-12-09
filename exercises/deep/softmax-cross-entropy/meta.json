@@ -1,0 +1,18 @@
+{
+  "id": "softmax-cross-entropy",
+  "title": "Fused softmax cross-entropy loss",
+  "order": 40,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": ["loss", "cross-entropy", "softmax", "numerical-stability"],
+  "summary": "Mean cross-entropy over a batch of logits with integer labels, plus its gradient (softmax minus one-hot, divided by N), stable for huge logits.",
+  "entry": ["softmax_cross_entropy"],
+  "prereqs": ["stable-softmax", "linear-layer"],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_max_shift": "Exponentiates the raw logits, so logits in the thousands overflow and the loss becomes nan.",
+    "grad_not_divided": "Forgets to divide dlogits by N, so the gradient is N times too large for a mean loss.",
+    "loss_sum": "Returns the summed loss instead of the mean, so the loss grows with the batch size.",
+    "fancy_index_bug": "Writes dlogits[:, y] -= 1, which subtracts 1 in every row at every label in the batch instead of one entry per row."
+  }
+}

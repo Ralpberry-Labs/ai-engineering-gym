@@ -1,0 +1,19 @@
+{
+ "no_cap": [
+  "test_delay_cap"
+ ],
+ "no_jitter": [
+  "test_recovers",
+  "test_gives_up",
+  "test_delay_cap",
+  "test_full_jitter",
+  "test_retry_after"
+ ],
+ "retries_everything": [
+  "test_non_retryable"
+ ],
+ "sleeps_after_last": [
+  "test_gives_up",
+  "test_single_attempt"
+ ]
+}

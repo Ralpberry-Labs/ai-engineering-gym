@@ -1,0 +1,18 @@
+{
+  "id": "weight-init",
+  "title": "Xavier and He weight initialization",
+  "order": 50,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": ["initialization", "variance", "training-stability"],
+  "summary": "Initialize weight matrices with Xavier-uniform and He-normal so activations keep a steady scale through deep stacks.",
+  "entry": ["xavier_uniform", "he_normal"],
+  "prereqs": ["linear-layer"],
+  "time_limit_s": 10,
+  "mutants": {
+    "xavier_std_as_bound": "Uses sqrt(2 / (fan_in + fan_out)) as the uniform bound, forgetting that U(-a, a) has variance a^2 / 3, so weights are too small.",
+    "he_uses_fan_out": "Scales He init by fan_out instead of fan_in, so the forward variance is wrong whenever the layer is not square.",
+    "he_lecun_variance": "Uses variance 1 / fan_in (LeCun) instead of 2 / fan_in, so ReLU activations shrink by half at every layer.",
+    "global_rng": "Ignores the rng argument and draws from np.random, so results are not reproducible from a seed."
+  }
+}

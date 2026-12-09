@@ -1,0 +1,21 @@
+{
+ "counts_duplicates": [
+  "test_duplicate_in_one_ranking"
+ ],
+ "hardcoded_k": [
+  "test_uses_k"
+ ],
+ "rank_from_zero": [
+  "test_small_example",
+  "test_ranks_start_at_one",
+  "test_uses_k",
+  "test_ties_first_appearance",
+  "test_random_hybrid",
+  "test_duplicate_in_one_ranking",
+  "test_empty_inputs"
+ ],
+ "ties_by_id": [
+  "test_ties_first_appearance",
+  "test_random_hybrid"
+ ]
+}

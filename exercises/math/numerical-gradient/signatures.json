@@ -1,0 +1,19 @@
+{
+ "forward_difference": [
+  "test_quadratic_small",
+  "test_any_shape",
+  "test_central_difference",
+  "test_integer_input",
+  "test_one_entry_at_a_time",
+  "test_gradcheck_accepts"
+ ],
+ "no_float_cast": [
+  "test_integer_input"
+ ],
+ "no_restore": [
+  "test_one_entry_at_a_time"
+ ],
+ "rel_error_no_floor": [
+  "test_rel_error"
+ ]
+}

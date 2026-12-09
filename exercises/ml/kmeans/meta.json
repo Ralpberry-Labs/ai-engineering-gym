@@ -1,0 +1,18 @@
+{
+  "id": "kmeans",
+  "title": "k-means with k-means++",
+  "order": 70,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": ["clustering", "kmeans", "unsupervised", "vectorization"],
+  "summary": "Seeded k-means++ init, vectorized assignment, centroid update with empty-cluster handling, inertia and a tolerance-based stopping rule.",
+  "entry": ["kmeans_plus_plus_init", "assign", "update", "inertia", "kmeans"],
+  "prereqs": ["standard-scaler"],
+  "time_limit_s": 10,
+  "mutants": {
+    "init_uniform": "Picks every k-means++ center uniformly at random instead of in proportion to squared distance, so several centers can start in the same blob.",
+    "empty_cluster_nan": "Takes the mean of an empty cluster, which gives a nan center instead of keeping the previous one.",
+    "inertia_not_squared": "Sums plain distances instead of squared distances, so inertia is on the wrong scale and does not match the k-means objective.",
+    "stale_labels": "Returns the labels from before the last centroid update, so the labels can disagree with the returned centers."
+  }
+}

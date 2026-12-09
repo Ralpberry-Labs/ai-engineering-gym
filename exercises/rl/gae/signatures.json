@@ -1,0 +1,24 @@
+{
+ "lambda_missing": [
+  "test_lambda_zero_is_td_error",
+  "test_batched_random"
+ ],
+ "last_value_ignored": [
+  "test_small_example",
+  "test_lambda_zero_is_td_error",
+  "test_lambda_one_is_return_minus_value",
+  "test_batched_random",
+  "test_truncated_tail"
+ ],
+ "next_value_not_masked": [
+  "test_lambda_zero_is_td_error",
+  "test_lambda_one_is_return_minus_value",
+  "test_done_cuts_bootstrap",
+  "test_batched_random"
+ ],
+ "returns_minus_values": [
+  "test_small_example",
+  "test_lambda_one_is_return_minus_value",
+  "test_batched_random"
+ ]
+}

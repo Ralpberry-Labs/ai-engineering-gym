@@ -1,0 +1,22 @@
+{
+ "int8_accumulator": [
+  "test_int8_matmul",
+  "test_no_int8_overflow"
+ ],
+ "per_tensor_scale": [
+  "test_types_and_ranges",
+  "test_error_bound",
+  "test_zero_column",
+  "test_int8_matmul",
+  "test_no_int8_overflow"
+ ],
+ "truncates_instead_of_rounding": [
+  "test_hand_example",
+  "test_error_bound",
+  "test_int8_matmul",
+  "test_no_int8_overflow"
+ ],
+ "zero_column_unguarded": [
+  "test_zero_column"
+ ]
+}

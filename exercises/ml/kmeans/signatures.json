@@ -1,0 +1,16 @@
+{
+ "empty_cluster_nan": [
+  "test_update_and_empty_cluster"
+ ],
+ "inertia_not_squared": [
+  "test_inertia",
+  "test_kmeans_recovers_blobs",
+  "test_stops_on_max_iter"
+ ],
+ "init_uniform": [
+  "test_kpp_init_spreads_out"
+ ],
+ "stale_labels": [
+  "test_stops_on_max_iter"
+ ]
+}

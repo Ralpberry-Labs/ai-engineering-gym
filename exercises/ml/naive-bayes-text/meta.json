@@ -1,0 +1,18 @@
+{
+  "id": "naive-bayes-text",
+  "title": "Multinomial naive Bayes for text",
+  "order": 100,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["classification", "naive-bayes", "text", "log-space"],
+  "summary": "Multinomial naive Bayes on a bag-of-words count matrix with Laplace smoothing, scored entirely in log space.",
+  "entry": ["MultinomialNB"],
+  "prereqs": ["stable-softmax", "classification-metrics"],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_smoothing": "Ignores alpha, so a word never seen in a class gets probability 0 and log-probability -inf.",
+    "denominator_missing_vocab": "Adds alpha to the denominator once instead of alpha * V, so each class's word probabilities no longer sum to 1.",
+    "uniform_prior": "Drops the class prior, so a rare class is predicted as often as a common one when the words give no evidence.",
+    "exp_then_normalize": "Normalizes with exp(jll) / sum(exp(jll)), which underflows to 0/0 = nan for long documents."
+  }
+}

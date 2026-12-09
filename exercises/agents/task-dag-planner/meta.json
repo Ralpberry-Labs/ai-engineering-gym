@@ -1,0 +1,27 @@
+{
+  "id": "task-dag-planner",
+  "title": "Plan a task graph: levels, cycles, critical path",
+  "order": 80,
+  "difficulty": "medium",
+  "minutes": 35,
+  "tags": [
+    "agents",
+    "planning",
+    "dag",
+    "topological-sort"
+  ],
+  "summary": "Turn an agent's task plan into parallel execution levels, report dependency cycles with their path, and find the critical path.",
+  "entry": [
+    "execution_levels",
+    "critical_path",
+    "CycleError"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "min_levels": "Places a task one level after its shallowest dependency instead of its deepest, so it can run before a dependency finishes.",
+    "misses_last_duration": "Reports when the last task starts instead of when it ends, so the critical path length is short by one task's duration.",
+    "cycle_with_tail": "Reports the whole DFS path as the cycle, including tasks that only lead into the loop.",
+    "no_unknown_check": "Skips the check for unknown dependencies, so a typo in the plan crashes with KeyError instead of a clear ValueError."
+  }
+}

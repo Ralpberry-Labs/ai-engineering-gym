@@ -1,0 +1,29 @@
+{
+ "concat_halves": [
+  "test_hand_example",
+  "test_position_zero",
+  "test_pairs_share_a_frequency",
+  "test_matches_reference",
+  "test_odd_d_model",
+  "test_custom_base",
+  "test_shift_is_a_rotation"
+ ],
+ "missing_factor_two": [
+  "test_hand_example",
+  "test_matches_reference",
+  "test_odd_d_model",
+  "test_custom_base",
+  "test_shift_is_a_rotation"
+ ],
+ "odd_d_breaks": [
+  "test_odd_d_model"
+ ],
+ "sin_cos_swapped": [
+  "test_hand_example",
+  "test_position_zero",
+  "test_matches_reference",
+  "test_odd_d_model",
+  "test_custom_base",
+  "test_shift_is_a_rotation"
+ ]
+}

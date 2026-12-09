@@ -1,0 +1,17 @@
+{
+  "id": "stable-softmax",
+  "title": "Stable softmax and log-softmax",
+  "order": 10,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": ["softmax", "numerical-stability", "logsumexp"],
+  "summary": "Softmax and log-softmax over any axis that never overflow, even for logits in the thousands.",
+  "entry": ["softmax", "log_softmax"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_max_shift": "Calls np.exp on the raw logits, so logits near 1000 overflow to inf and give nan.",
+    "wrong_axis": "Always normalizes over axis 0 instead of the axis that was asked for.",
+    "log_of_softmax": "Computes log(softmax(x)), which turns tiny probabilities into -inf instead of a finite log-probability."
+  }
+}

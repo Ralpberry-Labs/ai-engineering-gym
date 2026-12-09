@@ -1,0 +1,18 @@
+{
+  "id": "beam-search",
+  "title": "Beam search with length normalization",
+  "order": 110,
+  "difficulty": "hard",
+  "minutes": 45,
+  "tags": ["decoding", "beam-search", "search"],
+  "summary": "Keep the best few partial outputs at every step, retire hypotheses at EOS, and rank finished ones with length normalization.",
+  "entry": ["beam_search"],
+  "prereqs": ["sampling-strategies"],
+  "time_limit_s": 10,
+  "mutants": {
+    "last_step_score_only": "Ranks candidates by the last token's log-prob instead of the running total, so beam search degrades into a myopic greedy search.",
+    "expands_finished": "Keeps expanding hypotheses after they emit EOS, so finished answers grow past their end and use up beam slots.",
+    "length_counts_bos": "Counts the BOS token in the length used for normalization, so alpha > 0 gives the wrong scores.",
+    "tie_break_largest": "Breaks exact score ties toward the larger token id, so results are not the documented deterministic order."
+  }
+}

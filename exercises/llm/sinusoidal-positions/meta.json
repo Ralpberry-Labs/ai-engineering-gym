@@ -1,0 +1,18 @@
+{
+  "id": "sinusoidal-positions",
+  "title": "Sinusoidal position encoding",
+  "order": 20,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": ["transformer", "positional-encoding", "embeddings"],
+  "summary": "Build the original transformer's sin/cos position table, interleaved by column, for any length and any (even odd) model width.",
+  "entry": ["sinusoidal_positions"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "concat_halves": "Puts all sin columns first and all cos columns after instead of interleaving them, so column j has the wrong function.",
+    "missing_factor_two": "Uses base ** (-i / d) instead of base ** (-2i / d), so the frequencies fall off half as fast as in the paper.",
+    "odd_d_breaks": "Computes only d_model // 2 frequencies, so an odd d_model crashes or loses its last sin column.",
+    "sin_cos_swapped": "Puts cos in the even columns and sin in the odd ones, so position 0 is [1, 0, 1, 0, ...] instead of [0, 1, 0, 1, ...]."
+  }
+}

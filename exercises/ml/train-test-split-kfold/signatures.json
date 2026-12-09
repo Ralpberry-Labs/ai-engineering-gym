@@ -1,0 +1,14 @@
+{
+ "floor_test_size": [
+  "test_split_sizes"
+ ],
+ "kfold_not_stratified": [
+  "test_kfold_stratified"
+ ],
+ "kfold_val_in_train": [
+  "test_kfold_partition"
+ ],
+ "split_no_shuffle": [
+  "test_split_seeded_shuffle"
+ ]
+}

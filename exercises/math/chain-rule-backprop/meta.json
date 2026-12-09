@@ -1,0 +1,28 @@
+{
+  "id": "chain-rule-backprop",
+  "title": "Backprop by hand through a tanh layer",
+  "order": 60,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": [
+    "backprop",
+    "chain-rule",
+    "gradients",
+    "linear-layer"
+  ],
+  "summary": "Forward and hand-written backward pass for mean(tanh(xW + b)**2), returning dx, dW and db that pass a numerical gradient check.",
+  "entry": [
+    "forward",
+    "backward"
+  ],
+  "prereqs": [
+    "numerical-gradient"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "tanh_grad_uses_z": "Uses 1 - z**2 instead of 1 - tanh(z)**2 for the tanh derivative, so every gradient is wrong while the loss is right.",
+    "db_mean_not_sum": "Averages dz over the batch for db instead of summing, so db is too small by a factor of N.",
+    "dx_no_transpose": "Computes dx as dz @ W without the transpose, which crashes for a non-square W and is wrong for a square one.",
+    "mean_over_batch_only": "Divides by N instead of N * H in both the loss and the gradient, so the loss and all gradients are H times too big."
+  }
+}

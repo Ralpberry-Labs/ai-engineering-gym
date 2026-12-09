@@ -1,0 +1,22 @@
+{
+ "allows_repeat": [
+  "test_small_example",
+  "test_lambda_one_is_relevance",
+  "test_random_matches_reference",
+  "test_distinct_and_bounded",
+  "test_zero_vectors",
+  "test_scale_invariant"
+ ],
+ "dot_not_cosine": [
+  "test_lambda_one_is_relevance",
+  "test_random_matches_reference",
+  "test_scale_invariant"
+ ],
+ "lambda_swapped": [
+  "test_lambda_one_is_relevance",
+  "test_random_matches_reference"
+ ],
+ "sum_redundancy": [
+  "test_random_matches_reference"
+ ]
+}

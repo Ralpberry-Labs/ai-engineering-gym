@@ -1,0 +1,28 @@
+{
+  "id": "least-squares-ridge",
+  "title": "Least squares and ridge regression",
+  "order": 110,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "regression",
+    "linear-algebra",
+    "regularization",
+    "linear-probe"
+  ],
+  "summary": "Ridge regression through the normal equations with np.linalg.solve, an unpenalized intercept, and multi-target support.",
+  "entry": [
+    "ridge_fit",
+    "ridge_predict"
+  ],
+  "prereqs": [
+    "einsum-matmul"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "penalizes_intercept": "Uses the full identity as the penalty, so the intercept is shrunk too and a large lam pulls predictions to 0 instead of mean(y).",
+    "ignores_lam": "Builds the penalty but never adds it, so every lam gives the plain least-squares fit.",
+    "uses_inv": "Forms np.linalg.inv(A^T A + lam P) and multiplies, which is slower and less accurate than solve.",
+    "predict_drops_intercept": "Predicts with X @ w[1:] and forgets to add the intercept w[0]."
+  }
+}

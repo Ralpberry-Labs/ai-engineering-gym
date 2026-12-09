@@ -1,0 +1,18 @@
+{
+  "id": "sgd-momentum",
+  "title": "SGD with momentum and Nesterov",
+  "order": 60,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": ["optimizer", "sgd", "momentum"],
+  "summary": "A pure, functional SGD optimizer over dicts of parameters, with momentum, Nesterov momentum and L2 weight decay.",
+  "entry": ["sgd_init", "sgd_step"],
+  "prereqs": ["linear-layer"],
+  "time_limit_s": 10,
+  "mutants": {
+    "ignores_nesterov": "Ignores the nesterov flag and always takes the plain momentum step.",
+    "in_place_update": "Updates the parameter arrays in place with -=, so the caller's params (and any copy they kept) change.",
+    "state_not_updated": "Returns the old velocity in the new state, so momentum never builds up across steps.",
+    "decay_outside_velocity": "Applies weight decay directly to the parameters instead of adding it to the gradient, so decay skips the momentum buffer."
+  }
+}

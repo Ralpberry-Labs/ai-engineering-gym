@@ -1,0 +1,21 @@
+{
+ "global_normalization": [
+  "test_small_group",
+  "test_groups_are_independent",
+  "test_equal_rewards_give_zero",
+  "test_center_only"
+ ],
+ "k3_ratio_flipped": [
+  "test_k3_values",
+  "test_k3_mask"
+ ],
+ "no_std_epsilon": [
+  "test_small_group",
+  "test_groups_are_independent",
+  "test_equal_rewards_give_zero"
+ ],
+ "population_std": [
+  "test_small_group",
+  "test_groups_are_independent"
+ ]
+}

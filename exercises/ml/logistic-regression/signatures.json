@@ -1,0 +1,17 @@
+{
+ "bce_via_log_probs": [
+  "test_loss_stable_for_huge_logits"
+ ],
+ "gradient_wrong_sign": [
+  "test_tiny_example",
+  "test_gradient_matches_numerical",
+  "test_fit_matches_reference"
+ ],
+ "l2_on_bias": [
+  "test_l2_skips_bias",
+  "test_fit_matches_reference"
+ ],
+ "predict_thresholds_logit": [
+  "test_predict"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "decode_bytes_as_chars": [
+  "test_unicode_round_trip"
+ ],
+ "no_early_stop": [
+  "test_stops_when_nothing_repeats"
+ ],
+ "overlapping_merge": [
+  "test_hand_example",
+  "test_encode_training_text",
+  "test_runs_merge_without_overlap",
+  "test_merges_apply_in_rank_order",
+  "test_matches_reference_on_random_text",
+  "test_stops_when_nothing_repeats",
+  "test_unicode_round_trip"
+ ],
+ "tie_break_largest": [
+  "test_hand_example",
+  "test_matches_reference_on_random_text"
+ ]
+}

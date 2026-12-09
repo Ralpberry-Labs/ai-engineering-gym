@@ -1,0 +1,22 @@
+{
+ "grad_sign_flipped": [
+  "test_small_example",
+  "test_gradient"
+ ],
+ "naive_log_softmax": [
+  "test_huge_logits"
+ ],
+ "no_baseline": [
+  "test_small_example",
+  "test_random_loss",
+  "test_gradient",
+  "test_constant_returns",
+  "test_huge_logits"
+ ],
+ "sum_not_mean": [
+  "test_small_example",
+  "test_random_loss",
+  "test_gradient",
+  "test_huge_logits"
+ ]
+}

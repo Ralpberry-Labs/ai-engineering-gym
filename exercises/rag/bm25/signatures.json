@@ -1,0 +1,20 @@
+{
+ "classic_idf": [
+  "test_hand_example",
+  "test_random_corpus",
+  "test_common_term_idf_positive",
+  "test_length_normalization"
+ ],
+ "dedup_query": [
+  "test_repeated_query_terms"
+ ],
+ "df_counts_occurrences": [
+  "test_hand_example",
+  "test_random_corpus"
+ ],
+ "ignores_length": [
+  "test_hand_example",
+  "test_random_corpus",
+  "test_length_normalization"
+ ]
+}

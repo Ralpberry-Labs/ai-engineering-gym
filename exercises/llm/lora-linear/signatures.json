@@ -1,0 +1,18 @@
+{
+ "adapter_added_when_merged": [
+  "test_merge_keeps_outputs"
+ ],
+ "no_weight_copy": [
+  "test_merge_keeps_outputs",
+  "test_merge_twice_then_unmerge",
+  "test_caller_weight_untouched"
+ ],
+ "random_b_init": [
+  "test_starts_as_base_layer"
+ ],
+ "scale_alpha_only": [
+  "test_batched_forward",
+  "test_merge_keeps_outputs",
+  "test_merge_twice_then_unmerge"
+ ]
+}

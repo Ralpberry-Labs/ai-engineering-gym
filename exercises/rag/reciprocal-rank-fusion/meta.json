@@ -1,0 +1,27 @@
+{
+  "id": "reciprocal-rank-fusion",
+  "title": "Reciprocal rank fusion",
+  "order": 40,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": [
+    "hybrid-search",
+    "rank-fusion",
+    "rag"
+  ],
+  "summary": "Fuse the BM25 and vector-search result lists into one ranking with reciprocal rank fusion.",
+  "entry": [
+    "rrf"
+  ],
+  "prereqs": [
+    "bm25",
+    "cosine-top-k"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "rank_from_zero": "Uses 0-based ranks, so the top result gets 1/k instead of 1/(k+1) and every score is too large.",
+    "ties_by_id": "Sorts ties by the id itself instead of first appearance, so tied documents come out in alphabetical order.",
+    "counts_duplicates": "Counts every occurrence of an id inside one ranking, so a duplicated chunk gets extra credit.",
+    "hardcoded_k": "Ignores the k argument and always uses 60."
+  }
+}

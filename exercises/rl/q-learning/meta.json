@@ -1,0 +1,31 @@
+{
+  "id": "q-learning",
+  "title": "Tabular Q-learning and SARSA",
+  "order": 40,
+  "difficulty": "medium",
+  "minutes": 35,
+  "tags": [
+    "q-learning",
+    "sarsa",
+    "td-learning",
+    "gridworld"
+  ],
+  "summary": "Write the Q-learning and SARSA updates with terminal handling, then train an agent that finds the shortest path through a gridworld.",
+  "entry": [
+    "epsilon_greedy",
+    "q_learning_update",
+    "sarsa_update",
+    "train_q_learning"
+  ],
+  "prereqs": [
+    "bandit-ucb",
+    "value-iteration"
+  ],
+  "time_limit_s": 10,
+  "mutants": {
+    "bootstraps_terminal": "Adds gamma * max Q(s', .) even when the episode is done, so terminal transitions borrow value from a state that never comes.",
+    "sarsa_uses_max": "SARSA bootstraps from the greedy next action instead of the action actually taken, which turns it into Q-learning.",
+    "max_over_current_state": "Takes the max over Q[s] instead of Q[s_next], so the target never looks ahead and the agent cannot learn a path.",
+    "updates_in_place": "Edits the caller's Q table instead of returning an updated copy."
+  }
+}

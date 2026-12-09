@@ -1,0 +1,22 @@
+{
+ "closed_form_no_intercept": [
+  "test_closed_form_recovers_weights",
+  "test_gd_matches_closed_form"
+ ],
+ "grad_missing_two": [
+  "test_tiny_example",
+  "test_gradient_matches_numerical",
+  "test_one_step"
+ ],
+ "grad_sum_not_mean": [
+  "test_tiny_example",
+  "test_gradient_matches_numerical",
+  "test_one_step",
+  "test_loss_history",
+  "test_gd_matches_closed_form"
+ ],
+ "loss_after_update": [
+  "test_one_step",
+  "test_loss_history"
+ ]
+}

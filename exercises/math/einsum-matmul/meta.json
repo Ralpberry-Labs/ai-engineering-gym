@@ -1,0 +1,29 @@
+{
+  "id": "einsum-matmul",
+  "title": "Tensor contractions with einsum",
+  "order": 40,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": [
+    "einsum",
+    "linear-algebra",
+    "attention",
+    "tensors"
+  ],
+  "summary": "Batched matmul, outer product, bilinear form, trace and attention scores, each as one np.einsum string.",
+  "entry": [
+    "batched_matmul",
+    "batched_outer",
+    "bilinear",
+    "batched_trace",
+    "attention_scores"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "trace_sums_all": "Uses 'bij->b', which sums every entry of each matrix instead of only the diagonal.",
+    "bilinear_sums_batch": "Leaves the batch letter out of the output, so the bilinear form is summed over the whole batch into one scalar.",
+    "outer_swapped": "Writes the output as 'bji', so the outer product comes out transposed with shape (B, m, n).",
+    "scores_transposed": "Puts the key axis before the query axis ('bhst'), so scores are transposed and the shape is wrong when T != S."
+  }
+}

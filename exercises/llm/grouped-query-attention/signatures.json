@@ -1,0 +1,15 @@
+{
+ "causal_ignored": [
+  "test_causal_decode_shape"
+ ],
+ "first_kv_head_only": [
+  "test_gqa_matches_loop",
+  "test_mha_special_case",
+  "test_causal_decode_shape"
+ ],
+ "tile_instead_of_repeat": [
+  "test_repeat_kv_layout",
+  "test_gqa_matches_loop",
+  "test_causal_decode_shape"
+ ]
+}

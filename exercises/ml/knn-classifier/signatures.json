@@ -1,0 +1,21 @@
+{
+ "skips_nearest": [
+  "test_tiny_majority",
+  "test_vote_tie_smallest_label",
+  "test_matches_reference",
+  "test_weighted_inverse_distance",
+  "test_weighted_random",
+  "test_exact_match"
+ ],
+ "tie_break_largest": [
+  "test_vote_tie_smallest_label",
+  "test_matches_reference"
+ ],
+ "weights_squared": [
+  "test_weighted_inverse_distance",
+  "test_weighted_random"
+ ],
+ "zero_distance_inf": [
+  "test_exact_match"
+ ]
+}

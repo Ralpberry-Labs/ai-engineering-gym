@@ -1,0 +1,17 @@
+{
+ "count_before_increment": [
+  "test_sample_mean",
+  "test_ucb_finds_best_arm"
+ ],
+ "explore_flipped": [
+  "test_greedy_branch",
+  "test_explore_branch",
+  "test_ties_lowest_index"
+ ],
+ "ucb_no_sqrt": [
+  "test_ucb_formula"
+ ],
+ "updates_in_place": [
+  "test_inputs_untouched"
+ ]
+}

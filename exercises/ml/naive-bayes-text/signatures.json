@@ -1,0 +1,19 @@
+{
+ "denominator_missing_vocab": [
+  "test_tiny_example",
+  "test_distributions",
+  "test_matches_reference"
+ ],
+ "exp_then_normalize": [
+  "test_long_document_stays_finite"
+ ],
+ "no_smoothing": [
+  "test_tiny_example",
+  "test_matches_reference",
+  "test_unseen_word"
+ ],
+ "uniform_prior": [
+  "test_matches_reference",
+  "test_prior_decides_empty_doc"
+ ]
+}

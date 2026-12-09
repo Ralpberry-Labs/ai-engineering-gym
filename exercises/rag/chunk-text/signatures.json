@@ -1,0 +1,21 @@
+{
+ "empty_returns_blank": [
+  "test_empty_text"
+ ],
+ "range_loop_tail": [
+  "test_small_example",
+  "test_no_redundant_tail",
+  "test_invariants_random"
+ ],
+ "split_on_space": [
+  "test_any_whitespace",
+  "test_empty_text"
+ ],
+ "step_off_by_one": [
+  "test_small_example",
+  "test_no_overlap",
+  "test_no_redundant_tail",
+  "test_any_whitespace",
+  "test_invariants_random"
+ ]
+}

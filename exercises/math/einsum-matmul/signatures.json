@@ -1,0 +1,16 @@
+{
+ "bilinear_sums_batch": [
+  "test_bilinear"
+ ],
+ "outer_swapped": [
+  "test_outer"
+ ],
+ "scores_transposed": [
+  "test_attention_square",
+  "test_attention_cross"
+ ],
+ "trace_sums_all": [
+  "test_trace_small",
+  "test_trace_random"
+ ]
+}

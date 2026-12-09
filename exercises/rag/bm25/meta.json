@@ -1,0 +1,24 @@
+{
+  "id": "bm25",
+  "title": "BM25 keyword scoring",
+  "order": 20,
+  "difficulty": "medium",
+  "minutes": 25,
+  "tags": [
+    "bm25",
+    "sparse-retrieval",
+    "search"
+  ],
+  "summary": "Score documents against a keyword query with Okapi BM25, the sparse half of every hybrid retriever.",
+  "entry": [
+    "BM25"
+  ],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "classic_idf": "Uses the old Robertson idf ln((N-df+0.5)/(df+0.5)) without the 1 +, so terms in most documents get negative scores.",
+    "df_counts_occurrences": "Counts every occurrence for document frequency, so a term repeated inside one document looks common and its idf shrinks.",
+    "ignores_length": "Leaves out the |D|/avgdl length normalization, so long documents are not penalized and b has no effect.",
+    "dedup_query": "Loops over set(query), so a term repeated in the query only counts once."
+  }
+}

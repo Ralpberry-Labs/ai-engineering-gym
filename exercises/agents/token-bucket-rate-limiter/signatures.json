@@ -1,0 +1,17 @@
+{
+ "clock_backwards": [
+  "test_clock_going_backwards"
+ ],
+ "no_cap": [
+  "test_capped_at_capacity"
+ ],
+ "stale_timestamp": [
+  "test_refills_over_time",
+  "test_capped_at_capacity",
+  "test_no_double_refill"
+ ],
+ "wait_ignores_balance": [
+  "test_wait_time",
+  "test_tokens_per_minute"
+ ]
+}

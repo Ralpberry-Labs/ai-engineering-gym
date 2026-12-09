@@ -1,0 +1,18 @@
+{
+  "id": "sampling-strategies",
+  "title": "Sampling: temperature, top-k, top-p",
+  "order": 100,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["decoding", "sampling", "top-p", "temperature"],
+  "summary": "Turn next-token logits into a token id the way inference servers do: temperature, top-k, nucleus filtering and inverse-CDF sampling.",
+  "entry": ["top_k_filter", "top_p_filter", "sample"],
+  "prereqs": ["stable-softmax"],
+  "time_limit_s": 10,
+  "mutants": {
+    "top_p_drops_crossing_token": "Keeps tokens only while the running total stays <= p, so it drops the token that crosses p and can keep nothing at all for small p.",
+    "top_k_off_by_one": "Uses the (k+1)-th largest logit as the cut, so one extra token survives top-k.",
+    "top_p_before_temperature": "Applies the filters to the raw logits and the temperature afterwards, so the nucleus is chosen from the wrong distribution.",
+    "not_renormalized": "Zeros the filtered tokens' probabilities but never renormalizes, so the CDF ends below 1 and large draws fall off the end."
+  }
+}

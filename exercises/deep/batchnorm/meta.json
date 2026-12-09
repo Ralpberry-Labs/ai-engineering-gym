@@ -1,0 +1,18 @@
+{
+  "id": "batchnorm",
+  "title": "Batch normalization",
+  "order": 90,
+  "difficulty": "hard",
+  "minutes": 40,
+  "tags": ["normalization", "batchnorm", "backprop", "train-vs-eval"],
+  "summary": "Batchnorm forward in train mode (batch stats, running-average update) and eval mode (running stats), plus the full train-mode backward.",
+  "entry": ["batchnorm_forward", "batchnorm_backward"],
+  "prereqs": ["linear-layer"],
+  "time_limit_s": 10,
+  "mutants": {
+    "unbiased_var": "Normalizes with the unbiased (N-1) variance instead of the biased batch variance, so outputs do not have unit variance and the backward no longer matches.",
+    "momentum_swapped": "Updates running stats as momentum * old + (1 - momentum) * batch, so they barely move toward the data.",
+    "eval_uses_batch_stats": "Uses the current batch's statistics in eval mode, so predictions depend on what else is in the batch.",
+    "backward_missing_terms": "Backpropagates only through x_hat / std and ignores that the mean and variance depend on x, so dx is wrong."
+  }
+}

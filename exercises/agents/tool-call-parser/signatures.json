@@ -1,0 +1,19 @@
+{
+ "args_required": [
+  "test_missing_args_defaults_to_empty",
+  "test_bad_shapes"
+ ],
+ "first_bare_only": [
+  "test_bare_calls_with_commentary"
+ ],
+ "greedy_fence": [
+  "test_mixed_order",
+  "test_bad_json_is_reported",
+  "test_never_evaluates",
+  "test_bad_shapes"
+ ],
+ "literal_eval_fallback": [
+  "test_bad_json_is_reported",
+  "test_never_evaluates"
+ ]
+}

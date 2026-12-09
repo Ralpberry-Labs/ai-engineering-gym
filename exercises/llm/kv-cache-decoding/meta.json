@@ -1,0 +1,18 @@
+{
+  "id": "kv-cache-decoding",
+  "title": "KV-cache decoding",
+  "order": 70,
+  "difficulty": "medium",
+  "minutes": 35,
+  "tags": ["inference", "kv-cache", "attention", "decoding"],
+  "summary": "Build the key/value cache that makes LLM generation fast, and prove that cached decoding gives exactly the same outputs as full attention.",
+  "entry": ["KVCache", "decode_step"],
+  "prereqs": ["scaled-dot-product-attention"],
+  "time_limit_s": 10,
+  "mutants": {
+    "reads_empty_slots": "get() returns the whole preallocated buffer, so queries also attend to the zero keys of slots that were never filled.",
+    "no_mask_in_chunk": "Drops the causal mask inside decode_step; single tokens still work but a multi-token prefill lets early tokens see later ones.",
+    "overflow_off_by_one": "Uses >= in the capacity check, so filling the cache to exactly max_len wrongly raises.",
+    "mask_top_left": "Aligns the causal mask to the first key instead of the last, so a new token sees only the oldest cached positions."
+  }
+}

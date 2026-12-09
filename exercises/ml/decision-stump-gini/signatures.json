@@ -1,0 +1,20 @@
+{
+ "returns_zero_gain_split": [
+  "test_no_useful_split"
+ ],
+ "threshold_at_value": [
+  "test_tiny_split",
+  "test_finds_informative_feature",
+  "test_matches_reference",
+  "test_size_weighting",
+  "test_ties_go_first"
+ ],
+ "tie_prefers_last": [
+  "test_ties_go_first"
+ ],
+ "unweighted_children": [
+  "test_matches_reference",
+  "test_size_weighting",
+  "test_ties_go_first"
+ ]
+}

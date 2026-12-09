@@ -1,0 +1,19 @@
+{
+ "compares_removed": [
+  "test_dedupe_compares_kept_only"
+ ],
+ "minhash_max": [
+  "test_signature_exact"
+ ],
+ "no_lowercase": [
+  "test_shingles_basic",
+  "test_shingles_case_and_edges",
+  "test_dedupe_keeps_first"
+ ],
+ "union_as_sum": [
+  "test_jaccard",
+  "test_dedupe_keeps_first",
+  "test_dedupe_compares_kept_only",
+  "test_dedupe_threshold_inclusive"
+ ]
+}

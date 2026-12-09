@@ -1,0 +1,18 @@
+{
+ "cm_transposed": [
+  "test_confusion_matrix_tiny",
+  "test_confusion_matrix_labels"
+ ],
+ "macro_f1_from_means": [
+  "test_macro_random",
+  "test_macro_f1_is_mean_of_f1"
+ ],
+ "precision_recall_swapped": [
+  "test_binary_tiny",
+  "test_macro_random"
+ ],
+ "zero_div_nan": [
+  "test_zero_division",
+  "test_macro_f1_is_mean_of_f1"
+ ]
+}

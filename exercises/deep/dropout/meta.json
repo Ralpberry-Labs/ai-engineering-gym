@@ -1,0 +1,18 @@
+{
+  "id": "dropout",
+  "title": "Inverted dropout",
+  "order": 80,
+  "difficulty": "easy",
+  "minutes": 15,
+  "tags": ["regularization", "dropout", "train-vs-eval"],
+  "summary": "Inverted dropout with a seeded rng: random zeroing plus 1/(1-p) rescaling in training, identity in eval, and the matching backward.",
+  "entry": ["dropout_forward", "dropout_backward"],
+  "prereqs": ["activations"],
+  "time_limit_s": 10,
+  "mutants": {
+    "no_rescale": "Zeroes units but never divides by 1 - p, so the expected activation shrinks during training and eval sees a different scale.",
+    "scale_in_eval": "Multiplies by 1 - p in eval mode (old-style dropout) on top of inverted dropout, so eval outputs are too small.",
+    "keep_prob_swapped": "Keeps each unit with probability p instead of 1 - p, so p is treated as the keep rate.",
+    "backward_forgets_scale": "Backward multiplies by the 0/1 pattern only and drops the 1/(1-p) factor, so gradients are too small."
+  }
+}

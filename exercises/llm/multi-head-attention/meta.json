@@ -1,0 +1,18 @@
+{
+  "id": "multi-head-attention",
+  "title": "Multi-head attention",
+  "order": 60,
+  "difficulty": "medium",
+  "minutes": 30,
+  "tags": ["attention", "transformer", "multi-head", "reshape"],
+  "summary": "Project to q, k and v, split into heads, attend in parallel, merge the heads and project out, all without a Python loop over heads.",
+  "entry": ["split_heads", "merge_heads", "multi_head_attention"],
+  "prereqs": ["scaled-dot-product-attention"],
+  "time_limit_s": 10,
+  "mutants": {
+    "split_reshape_only": "Reshapes (B, T, D) straight to (B, H, T, dh) without a transpose, so each head gets a scrambled mix of tokens and features.",
+    "merge_reshape_only": "Reshapes (B, H, T, dh) back to (B, T, D) without moving the head axis first, so token outputs get mixed together.",
+    "scale_by_model_dim": "Scales scores by sqrt(d_model) instead of sqrt(head_dim), so attention is too flat whenever there is more than one head.",
+    "no_output_projection": "Forgets the final w_o projection after merging heads."
+  }
+}

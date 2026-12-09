@@ -1,0 +1,18 @@
+{
+  "id": "classification-metrics",
+  "title": "Confusion matrix, precision, recall, F1",
+  "order": 50,
+  "difficulty": "easy",
+  "minutes": 20,
+  "tags": ["evaluation", "metrics", "classification"],
+  "summary": "Confusion matrix, accuracy, and precision/recall/F1 for binary and macro averaging, returning 0 instead of nan on zero division.",
+  "entry": ["confusion_matrix", "accuracy", "precision_recall_f1"],
+  "prereqs": [],
+  "time_limit_s": 10,
+  "mutants": {
+    "cm_transposed": "Puts predictions on the rows and true labels on the columns, so the confusion matrix comes out transposed.",
+    "precision_recall_swapped": "Divides true positives by actual positives for precision and by predicted positives for recall, swapping the two metrics.",
+    "zero_div_nan": "Divides by zero when a class is never predicted or never present, returning nan instead of 0.",
+    "macro_f1_from_means": "Computes macro F1 as the harmonic mean of macro precision and macro recall instead of the mean of per-class F1 scores."
+  }
+}

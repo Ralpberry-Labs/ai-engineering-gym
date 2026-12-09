@@ -1,0 +1,17 @@
+{
+ "decay_outside_velocity": [
+  "test_weight_decay"
+ ],
+ "ignores_nesterov": [
+  "test_nesterov"
+ ],
+ "in_place_update": [
+  "test_pure_function"
+ ],
+ "state_not_updated": [
+  "test_momentum_builds_up",
+  "test_nesterov",
+  "test_weight_decay",
+  "test_minimizes_quadratic"
+ ]
+}
